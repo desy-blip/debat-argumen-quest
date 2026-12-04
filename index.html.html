@@ -1,0 +1,3775 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debat & Argumen Quest — Bahasa Indonesia Kelas IX</title>
+  
+  <!-- Google Fonts: Baloo 2 & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #3446A5;
+      --blue-dark: #253380;
+      --purple: #7753C7;
+      --purple-dark: #5B3BA3;
+      --yellow: #FFC857;
+      --yellow-dark: #E5AC38;
+      --green: #42B883;
+      --green-dark: #2F9668;
+      --lavender: #F5F3FF;
+      --text-dark: #1E2448;
+      --text-muted: #525B88;
+      --danger: #E64848;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--blue-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, h4, .font-title {
+      font-family: 'Baloo 2', cursive;
+      line-height: 1.2;
+    }
+
+    /* Sistem Pergantian 7 Halaman */
+    .screen {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+      padding: 20px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.35s ease-out;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Background Sesuai Aset Canva */
+    #screen-welcome {
+      background-image: var(--bg-welcome-url, url('assets/bg-welcome.png')), radial-gradient(circle at center, #ffffff 35%, #dcd6ff 75%, #3446A5 100%);
+    }
+
+    #screen-instructions,
+    #screen-menu,
+    #screen-learning,
+    #screen-quest {
+      background-image: var(--bg-permainan-url, url('assets/bg-permainan.png')), radial-gradient(circle at center, #F5F3FF 40%, #dcd4ff 80%, #3446A5 100%);
+    }
+
+    #screen-evaluation,
+    #screen-achievement {
+      background-image: var(--bg-hasil-url, url('assets/bg-hasil.png')), radial-gradient(circle at center, #ffffff 35%, #e2dcff 75%, #3446A5 100%);
+    }
+
+    /* Zona Aman Konten Tengah (Menjaga Ilustrasi Pinggir Canva Tetap Terlihat Utuh) */
+    .safe-zone {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+
+    /* Bilah Status Atas (HUD) */
+    .top-hud {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 8px 16px;
+      background: rgba(245, 243, 255, 0.85);
+      backdrop-filter: blur(6px);
+      border: 2.5px solid var(--purple);
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(52, 70, 165, 0.15);
+      z-index: 5;
+    }
+
+    .hud-student {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--blue);
+      font-size: 0.95rem;
+    }
+
+    .hud-badge-pill {
+      background: var(--yellow);
+      color: var(--text-dark);
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 2px solid var(--blue);
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Tombol Ikon */
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2.5px solid var(--purple);
+      border-radius: 16px;
+      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--blue);
+      box-shadow: 0 4px 0 var(--purple);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--purple);
+    }
+
+    .icon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--purple);
+    }
+
+    .icon-btn img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    /* Tombol Utama Gaya Game */
+    .btn-quest {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: 1.2rem;
+      padding: 12px 30px;
+      border-radius: 50px;
+      border: 3px solid var(--blue);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #FFD875 0%, var(--yellow) 100%);
+      color: var(--blue);
+      box-shadow: 0 5px 0 var(--blue);
+    }
+
+    .btn-yellow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--blue);
+    }
+
+    .btn-yellow:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--blue);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #5AD39C 0%, var(--green) 100%);
+      color: #ffffff;
+      border-color: var(--green-dark);
+      box-shadow: 0 5px 0 var(--green-dark);
+    }
+
+    .btn-green:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--green-dark);
+    }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #8F6CE0 0%, var(--purple) 100%);
+      color: #ffffff;
+      border-color: var(--purple-dark);
+      box-shadow: 0 5px 0 var(--purple-dark);
+    }
+
+    .btn-purple:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--purple-dark);
+    }
+
+    /* Panel Semi-Transparan Ringan (Tidak Menutupi Ilustrasi Background) */
+    .glass-panel {
+      background: rgba(245, 243, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 3px solid var(--purple);
+      border-radius: 28px;
+      padding: 24px 28px;
+      box-shadow: 0 10px 25px rgba(52, 70, 165, 0.16);
+      width: 100%;
+    }
+
+    /* HALAMAN 1: WELCOME SCREEN */
+    .welcome-hero-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .welcome-guide-character {
+      max-width: 220px;
+      width: 42%;
+      height: auto;
+      filter: drop-shadow(0 8px 14px rgba(52, 70, 165, 0.22));
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .welcome-logo {
+      max-width: 340px;
+      width: 75%;
+      height: auto;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15));
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .welcome-form-box {
+      max-width: 440px;
+      width: 100%;
+      background: rgba(245, 243, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 3px solid var(--blue);
+      border-radius: 26px;
+      padding: 22px 26px;
+      box-shadow: 0 8px 20px rgba(52, 70, 165, 0.2);
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 2.5px solid var(--purple);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      background: #ffffff;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52, 70, 165, 0.15);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    /* Panel Muat Aset Canva Lokal untuk Pratinjau / Offline */
+    .local-asset-bar {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 2px dashed var(--purple);
+      font-size: 0.78rem;
+      color: var(--text-dark);
+      text-align: center;
+    }
+
+    .asset-upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #ffffff;
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .asset-upload-label:hover {
+      background: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    #canva-file-picker {
+      display: none;
+    }
+
+    /* HALAMAN 2: INSTRUCTIONS */
+    .guide-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .guide-character {
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+      margin: 0 auto;
+      filter: drop-shadow(0 6px 10px rgba(52, 70, 165, 0.2));
+    }
+
+    .instruction-list {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .instruction-list li {
+      background: #ffffff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border-left: 5px solid var(--yellow);
+      font-size: 0.92rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    /* HALAMAN 3: MAIN MENU */
+    .menu-header-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 18px;
+    }
+
+    .level-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .level-card-item {
+      background: rgba(255, 255, 255, 0.85);
+      border: 3px solid var(--purple);
+      border-radius: 24px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      box-shadow: 0 6px 16px rgba(52, 70, 165, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .level-card-item:hover {
+      transform: translateY(-6px);
+      border-color: var(--yellow);
+      box-shadow: 0 12px 24px rgba(52, 70, 165, 0.25);
+    }
+
+    .level-card-item img {
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+
+    .level-status-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      background: var(--lavender);
+      color: var(--blue);
+      border: 2px solid var(--purple);
+    }
+
+    .level-status-badge.completed {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green-dark);
+    }
+
+    /* HALAMAN 4: LEARNING CENTER */
+    .materi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .materi-card {
+      background: #ffffff;
+      border: 2.5px solid var(--purple);
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .materi-card:hover {
+      border-color: var(--blue);
+      background: var(--lavender);
+      transform: translateY(-3px);
+    }
+
+    .materi-num {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--blue);
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      padding: 2px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .materi-detail-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px;
+      border: 2.5px solid var(--blue);
+      margin-top: 12px;
+      max-height: 64vh;
+      overflow-y: auto;
+    }
+
+    .materi-header-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #F5F3FF 0%, #EAE4FF 100%);
+      border: 2px solid var(--purple);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .materi-header-card img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .lc-section {
+      margin-bottom: 18px;
+    }
+
+    .lc-section-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lc-list {
+      margin-left: 20px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .lc-card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .lc-card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .lc-subcard {
+      background: var(--lavender);
+      border: 2px solid var(--purple);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .lc-subcard.pro {
+      background: #E8F8F1;
+      border-color: var(--green);
+    }
+
+    .lc-subcard.kontra {
+      background: #FDECEC;
+      border-color: var(--danger);
+    }
+
+    .lc-subcard.isu {
+      background: #FFF9E6;
+      border-color: var(--yellow-dark);
+    }
+
+    .lc-subcard.simpulan {
+      background: #EEF2FF;
+      border-color: var(--blue);
+    }
+
+    .lc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.9rem;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .lc-table th {
+      background: var(--blue);
+      color: #ffffff;
+      padding: 10px 12px;
+      text-align: left;
+      font-family: 'Baloo 2', cursive;
+      font-size: 1rem;
+    }
+
+    .lc-table td {
+      padding: 9px 12px;
+      border: 1px solid #D8D2F5;
+      background: #ffffff;
+    }
+
+    .lc-table tr:nth-child(even) td {
+      background: #F9F8FF;
+    }
+
+    .conj-highlight {
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    .lc-remember-box {
+      background: #FFFBEB;
+      border: 2.5px solid var(--yellow-dark);
+      border-left: 7px solid var(--yellow-dark);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-top: 14px;
+    }
+
+    .lc-reflection-box {
+      background: #F0FDF4;
+      border: 2.5px solid var(--green);
+      border-left: 7px solid var(--green);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-top: 14px;
+    }
+
+    /* HALAMAN 5: QUEST CHALLENGE */
+    .quest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed rgba(119, 83, 199, 0.3);
+    }
+
+    .quest-type-tag {
+      background: var(--purple);
+      color: #ffffff;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .question-text-box {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px 20px;
+      border: 2px solid rgba(52, 70, 165, 0.2);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 2.5px solid var(--purple);
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--lavender);
+      border-color: var(--blue);
+      transform: translateX(4px);
+    }
+
+    .option-letter {
+      background: var(--blue);
+      color: #ffffff;
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: #E6F8F0;
+      border-color: var(--green);
+      color: #165B3D;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--green);
+    }
+
+    .option-btn.wrong {
+      background: #FDECEC;
+      border-color: var(--danger);
+      color: #8A1F1F;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+    }
+
+    .feedback-banner {
+      margin-top: 16px;
+      padding: 16px 20px;
+      border-radius: 20px;
+      display: none;
+      align-items: center;
+      gap: 16px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-banner.show {
+      display: flex;
+    }
+
+    .feedback-banner.is-correct {
+      background: #E6F8F0;
+      border: 3px solid var(--green);
+    }
+
+    .feedback-banner.is-wrong {
+      background: #FDECEC;
+      border: 3px solid var(--danger);
+    }
+
+    .feedback-banner img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    /* HALAMAN 6 & 7: EVALUATION & ACHIEVEMENT */
+    .score-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .score-box {
+      background: #ffffff;
+      border: 2.5px solid var(--purple);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .final-grade-banner {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border: 3px solid var(--yellow);
+      margin-bottom: 16px;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 18px 0;
+    }
+
+    .badge-card {
+      background: #ffffff;
+      border: 3px solid var(--yellow);
+      border-radius: 22px;
+      padding: 16px 12px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .badge-card.locked {
+      border-color: #CBD5E1;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .badge-card img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+
+    .badge-card.locked img {
+      filter: grayscale(100%) opacity(0.45);
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .badge-pill.unlocked {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .badge-pill.locked {
+      background: #E2E8F0;
+      color: #475569;
+    }
+
+    /* Status Pengiriman Google Sheets */
+    .sync-status-box {
+      background: #ffffff;
+      border: 2px solid var(--purple);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .sync-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #E2E8F0;
+      color: #334155;
+    }
+
+    .sync-pill.sending {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .sync-pill.synced {
+      background: #DCFCE7;
+      color: #166534;
+    }
+
+    .sync-pill.failed {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .retry-sync-btn {
+      background: var(--purple);
+      color: #ffffff;
+      border: 2px solid var(--blue);
+      border-radius: 14px;
+      padding: 6px 14px;
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .retry-sync-btn:hover {
+      background: var(--blue);
+    }
+
+    /* Rekapitulasi Tambahan & Pembahasan Per Soal di Halaman Evaluation */
+    .breakdown-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .breakdown-stat-card {
+      background: #ffffff;
+      border: 2px solid var(--purple);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .eval-review-section {
+      text-align: left;
+      margin-top: 16px;
+    }
+
+    .eval-level-group {
+      margin-bottom: 20px;
+    }
+
+    .eval-level-heading {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--blue);
+      background: #EAE4FF;
+      border: 2px solid var(--purple);
+      border-radius: 14px;
+      padding: 8px 14px;
+      margin-bottom: 10px;
+    }
+
+    .eval-q-card {
+      background: #ffffff;
+      border: 2px solid #D8D2F5;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .eval-q-card.status-benar {
+      border-color: var(--green);
+      background: #F4FCF8;
+    }
+
+    .eval-q-card.status-salah {
+      border-color: var(--danger);
+      background: #FFF6F6;
+    }
+
+    .eval-q-card.status-kosong {
+      border-color: var(--yellow-dark);
+      background: #FFFDF5;
+    }
+
+    .eval-q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .eval-status-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+    }
+
+    .eval-status-tag.benar {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .eval-status-tag.salah {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .eval-status-tag.kosong {
+      background: var(--yellow);
+      color: var(--text-dark);
+      border: 1px solid var(--yellow-dark);
+    }
+
+    .eval-q-prompt {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      white-space: pre-line;
+      margin-bottom: 8px;
+    }
+
+    .eval-answer-meta {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .eval-feedback-box {
+      background: rgba(245, 243, 255, 0.9);
+      border-left: 4px solid var(--purple);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-dark);
+    }
+
+    .option-btn.selected-neutral {
+      background: #EAE4FF;
+      border-color: var(--blue);
+      color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(52, 70, 165, 0.18);
+    }
+
+    .option-btn.selected-neutral .option-letter {
+      background: var(--purple);
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-top: 18px;
+      gap: 12px;
+    }
+
+    /* Responsif untuk Tablet & Laptop */
+    @media (max-width: 820px) {
+      .level-cards-grid,
+      .materi-grid,
+      .score-summary-grid,
+      .breakdown-stats-grid,
+      .badges-grid,
+      .lc-card-grid-2,
+      .lc-card-grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .guide-layout {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .guide-character {
+        max-width: 150px;
+      }
+
+      .welcome-guide-character {
+        max-width: 155px;
+      }
+
+      .level-card-item img {
+        max-width: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       HALAMAN 1: WELCOME SCREEN
+  ========================================================== -->
+  <section id="screen-welcome" class="screen active">
+    <div class="safe-zone">
+      <img data-canva-asset="logo-debat-quest.png" src="assets/logo-debat-quest.png" alt="Logo Debat & Argumen Quest" class="welcome-logo" />
+
+      <div class="welcome-hero-wrap">
+        <img data-canva-asset="character-main.png" src="assets/character-main.png" alt="Karakter Pemandu Debat & Argumen Quest" class="welcome-guide-character" />
+
+        <div class="welcome-form-box">
+          <h2 style="color: var(--blue); font-size: 1.45rem; margin-bottom: 4px;">Selamat Datang, Petualang!</h2>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">
+            Isi identitasmu terlebih dahulu sebelum memulai petualangan Teks Diskusi.
+          </p>
+
+          <div class="form-group">
+            <label for="input-nama">Nama Lengkap Siswa</label>
+            <input type="text" id="input-nama" class="form-control" placeholder="Contoh: Ahmad Fauzan" />
+          </div>
+
+          <div class="form-group">
+            <label for="input-kelas">Kelas</label>
+            <input type="text" id="input-kelas" class="form-control" placeholder="Contoh: IX-A" />
+          </div>
+
+          <p id="welcome-error" class="error-msg">⚠️ Mohon isi Nama Lengkap dan Kelas terlebih dahulu!</p>
+
+          <button class="btn-quest btn-yellow" style="width: 100%;" onclick="startAdventure()">
+            Mulai Petualangan
+            <img data-canva-asset="icon-next.png" src="assets/icon-next.png" alt="Next" style="width: 26px; height: 26px;" />
+          </button>
+
+          <div class="local-asset-bar">
+            <div id="canva-asset-status">
+              📁 Aset Canva: menanti folder <code>assets/</code> atau muat file PNG milikmu.
+            </div>
+            <label for="canva-file-picker" class="asset-upload-label">
+              🖼️ Muat Aset PNG Canva
+            </label>
+            <input type="file" id="canva-file-picker" accept="image/png" multiple onchange="handleLocalCanvaUpload(event)" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 2: INSTRUCTIONS (PETUNJUK PERMAINAN)
+  ========================================================== -->
+  <section id="screen-instructions" class="screen">
+    <div class="safe-zone">
+      <div class="glass-panel">
+        <h1 style="color: var(--blue); text-align: center; font-size: 1.9rem; margin-bottom: 14px;">
+          📜 Panduan Petualangan Teks Diskusi
+        </h1>
+
+        <div class="guide-layout">
+          <img data-canva-asset="character-main.png" src="assets/character-main.png" alt="Karakter Pemandu" class="guide-character" />
+
+          <div>
+            <p style="font-weight: 600; color: var(--purple); font-size: 1.05rem;">
+              Halo, <span class="display-nama-siswa">Siswa</span>! Kami siap memandumu!
+            </p>
+            <ul class="instruction-list">
+              <li><strong>1. Bekali Diri di Learning Center:</strong> Pelajari 6 materi penting seputar Teks Diskusi kapan saja sebelum bertanding.</li>
+              <li><strong>2. Taklukkan 3 Level Quest:</strong> Selesaikan total 21 soal (7 soal per level) dengan beragam isu diskusi menarik.</li>
+              <li><strong>3. Sistem Penilaian:</strong> Setiap jawaban benar bernilai <strong>1 poin</strong>, jawaban salah <strong>0 poin</strong>. Nilai akhir dihitung dari total skor maksimal 21.</li>
+              <li><strong>4. Raih 3 Achievement Badges:</strong> Kumpulkan lencana <em>Issue Explorer</em>, <em>Conjunction Master</em>, dan <em>Fair Conclusion Hero</em>!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="icon-btn" onclick="goToScreen('screen-welcome')">
+            <img data-canva-asset="icon-back.png" src="assets/icon-back.png" alt="Kembali" />
+            Kembali
+          </button>
+          <button class="btn-quest btn-green" onclick="goToScreen('screen-menu')">
+            Masuk Menu Utama
+            <img data-canva-asset="icon-next.png" src="assets/icon-next.png" alt="Lanjut" style="width: 26px; height: 26px;" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 3: MAIN MENU
+  ========================================================== -->
+  <section id="screen-menu" class="screen">
+    <div class="top-hud">
+      <div class="hud-student">
+        <img data-canva-asset="icon-home.png" src="assets/icon-home.png" alt="Home" style="width: 26px; height: 26px; object-fit: contain;" />
+        <span>👤 <strong class="display-nama-siswa">Nama Siswa</strong></span>
+        <span class="hud-badge-pill class-pill">Kelas: <span class="display-kelas-siswa">IX</span></span>
+      </div>
+      <div class="hud-actions">
+        <button class="icon-btn" onclick="goToScreen('screen-instructions')" title="Petunjuk">
+          📜 Petunjuk
+        </button>
+        <button class="icon-btn" onclick="goToScreen('screen-evaluation')">
+          <img data-canva-asset="icon-score.png" src="assets/icon-score.png" alt="Skor" />
+          Skor: <span id="hud-total-score">0</span>/21
+        </button>
+      </div>
+    </div>
+
+    <div class="safe-zone">
+      <div class="menu-header-banner">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img data-canva-asset="character-main.png" src="assets/character-main.png" alt="Karakter Pemandu" style="width: 64px; height: 64px; object-fit: contain;" />
+          <div>
+            <h1 style="color: var(--blue); font-size: 1.85rem; text-shadow: 0 2px 0 #fff;">🗺️ Peta Petualangan Utama</h1>
+            <p style="color: var(--text-dark); font-weight: 500; font-size: 0.92rem;">
+              Pelajari materi di Learning Center atau pilih kartu level untuk memulai tantangan!
+            </p>
+          </div>
+        </div>
+
+        <button class="btn-quest btn-purple" onclick="openLearningCenter()">
+          <img data-canva-asset="icon-learning-center.png" src="assets/icon-learning-center.png" alt="Learning Center" style="width: 30px; height: 30px;" />
+          Learning Center (6 Materi)
+        </button>
+      </div>
+
+      <!-- 3 Kartu Level dari Canva -->
+      <div class="level-cards-grid">
+        <div class="level-card-item" onclick="startLevel(1)">
+          <img data-canva-asset="card-level-1.png" src="assets/card-level-1.png" alt="Level 1: Penggunaan Ponsel di Sekolah" />
+          <span id="status-level-1" class="level-status-badge">Mulai Level 1 (0/7)</span>
+        </div>
+
+        <div class="level-card-item" onclick="startLevel(2)">
+          <img data-canva-asset="card-level-2.png" src="assets/card-level-2.png" alt="Level 2: Pekerjaan Rumah bagi Siswa" />
+          <span id="status-level-2" class="level-status-badge">Mulai Level 2 (0/7)</span>
+        </div>
+
+        <div class="level-card-item" onclick="startLevel(3)">
+          <img data-canva-asset="card-level-3.png" src="assets/card-level-3.png" alt="Level 3: Penggunaan Media Sosial bagi Remaja" />
+          <span id="status-level-3" class="level-status-badge">Mulai Level 3 (0/7)</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;">
+        <button class="btn-quest btn-yellow" onclick="goToScreen('screen-evaluation')">
+          <img data-canva-asset="icon-score.png" src="assets/icon-score.png" alt="Evaluasi" style="width: 28px; height: 28px;" />
+          Lihat Hasil Evaluasi
+        </button>
+        <button class="btn-quest btn-green" onclick="goToScreen('screen-achievement')">
+          <img data-canva-asset="icon-achievement.png" src="assets/icon-achievement.png" alt="Achievement" style="width: 28px; height: 28px;" />
+          Final Achievement
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 4: LEARNING CENTER (6 MATERI)
+  ========================================================== -->
+  <section id="screen-learning" class="screen">
+    <div class="top-hud">
+      <div class="hud-student">
+        <img data-canva-asset="icon-learning-center.png" src="assets/icon-learning-center.png" alt="Learning Center" style="width: 28px; height: 28px;" />
+        <strong>Learning Center — Teks Diskusi</strong>
+      </div>
+      <button class="icon-btn" onclick="goToScreen('screen-menu')">
+        <img data-canva-asset="icon-home.png" src="assets/icon-home.png" alt="Home" />
+        Menu Utama
+      </button>
+    </div>
+
+    <div class="safe-zone">
+      <div class="glass-panel">
+        <!-- Tampilan Daftar 6 Materi -->
+        <div id="lc-menu-view">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+              <h2 style="color: var(--blue); font-size: 1.6rem;">📚 Pilih Topik Pembelajaran</h2>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">
+                Siswa dapat memilih materi secara bebas sesuai kebutuhan belajar.
+              </p>
+            </div>
+            <img data-canva-asset="character-main.png" src="assets/character-main.png" alt="Karakter Pemandu" style="width: 68px; height: 68px; object-fit: contain;" />
+          </div>
+
+          <div class="materi-grid" id="lc-cards-container">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+
+        <!-- Tampilan Baca Materi Detail -->
+        <div id="lc-detail-view" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span id="lc-detail-badge" class="materi-num">Materi 1 dari 6</span>
+            <button class="icon-btn" onclick="showLcMenu()" style="font-size: 0.85rem; padding: 4px 12px;">
+              📋 Daftar Semua Materi
+            </button>
+          </div>
+
+          <div class="materi-detail-box">
+            <div class="materi-header-card">
+              <img id="lc-detail-icon" data-canva-asset="character-main.png" src="assets/character-main.png" alt="Ilustrasi Materi" />
+              <div>
+                <h2 id="lc-detail-title" style="color: var(--blue); font-size: 1.5rem; margin-bottom: 4px;">
+                  Judul Materi
+                </h2>
+                <p id="lc-detail-subtitle" style="font-size: 0.9rem; color: var(--text-muted);">
+                  Subjudul Materi
+                </p>
+              </div>
+            </div>
+            <div id="lc-detail-content" style="font-size: 0.96rem; line-height: 1.7; color: var(--text-dark);">
+              Konten materi akan ditampilkan di sini.
+            </div>
+          </div>
+
+          <div class="nav-footer">
+            <button id="lc-prev-btn" class="icon-btn" onclick="navigateMateri(-1)">
+              <img data-canva-asset="icon-back.png" src="assets/icon-back.png" alt="Sebelumnya" />
+              Materi Sebelumnya
+            </button>
+            <button id="lc-next-btn" class="icon-btn" onclick="navigateMateri(1)">
+              Materi Selanjutnya
+              <img data-canva-asset="icon-next.png" src="assets/icon-next.png" alt="Selanjutnya" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 5: QUEST CHALLENGE (PERMAINAN SOAL 3 LEVEL)
+  ========================================================== -->
+  <section id="screen-quest" class="screen">
+    <div class="top-hud">
+      <div class="hud-student">
+        <span id="quest-level-title" style="color:var(--blue); font-weight:800;">Level 1</span>
+        <span class="hud-badge-pill">Soal <span id="quest-q-number">1</span> / 7</span>
+        <span class="hud-badge-pill" style="background:#E8F8F1; border-color:var(--green);">
+          Skor Level: <span id="quest-level-score">0</span> / 7
+        </span>
+      </div>
+      <div class="hud-actions">
+        <button class="icon-btn" onclick="goToScreen('screen-menu')">
+          <img data-canva-asset="icon-home.png" src="assets/icon-home.png" alt="Menu" />
+          Menu Utama
+        </button>
+      </div>
+    </div>
+
+    <div class="safe-zone">
+      <div class="glass-panel">
+        <div class="quest-header">
+          <div>
+            <h2 id="quest-q-heading" style="color: var(--blue); font-size: 1.35rem;">Tantangan Soal</h2>
+            <span id="quest-q-type" class="quest-type-tag">Kategori</span>
+          </div>
+          <div style="font-size: 0.85rem; font-weight: 700; color: var(--purple);">
+            Total Skor: <span id="quest-hud-total-score">0</span> / 21
+          </div>
+        </div>
+
+        <div id="quest-question-text" class="question-text-box">
+          Teks soal akan tampil di sini.
+        </div>
+
+        <div id="quest-options-container" class="options-list">
+          <!-- Tombol pilihan A-D diisi otomatis -->
+        </div>
+
+        <!-- Umpan balik disembunyikan selama pengerjaan soal di Level 1-3 dan ditampilkan di halaman Evaluation -->
+        <div id="quest-feedback" class="feedback-banner" style="display: none !important;">
+          <img id="feedback-icon" data-canva-asset="feedback-correct.png" src="assets/feedback-correct.png" alt="Umpan Balik" />
+          <div>
+            <h4 id="feedback-title" style="font-size: 1.15rem; margin-bottom: 4px;">Umpan Balik</h4>
+            <p id="feedback-desc" style="font-size: 0.92rem; line-height: 1.5;"></p>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button id="quest-prev-btn" class="icon-btn" onclick="prevQuestion()">
+            <img data-canva-asset="icon-back.png" src="assets/icon-back.png" alt="Sebelumnya" />
+            Soal Sebelumnya
+          </button>
+          <button id="quest-next-btn" class="btn-quest btn-yellow" style="display: none;" onclick="nextQuestion()">
+            Soal Berikutnya
+            <img data-canva-asset="icon-next.png" src="assets/icon-next.png" alt="Next" style="width: 24px; height: 24px;" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 6: EVALUATION (HASIL PENILAIAN & PEMBAHASAN)
+  ========================================================== -->
+  <section id="screen-evaluation" class="screen">
+    <div class="top-hud">
+      <div class="hud-student">
+        <img data-canva-asset="icon-score.png" src="assets/icon-score.png" alt="Hasil" style="width: 28px; height: 28px;" />
+        <strong>Laporan Evaluasi Belajar</strong>
+      </div>
+      <button class="icon-btn" onclick="goToScreen('screen-menu')">
+        <img data-canva-asset="icon-home.png" src="assets/icon-home.png" alt="Home" />
+        Menu Utama
+      </button>
+    </div>
+
+    <div class="safe-zone">
+      <div class="glass-panel" style="text-align: center;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 4px;">
+          <img data-canva-asset="icon-score.png" src="assets/icon-score.png" alt="Ikon Skor Evaluasi" style="width: 48px; height: 48px; object-fit: contain;" />
+          <h1 style="color: var(--blue); font-size: 1.85rem;">Hasil Petualangan Debat & Argumen</h1>
+        </div>
+        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 12px;">
+          Peserta: <strong class="display-nama-siswa">Siswa</strong> | Kelas: <strong class="display-kelas-siswa">IX</strong>
+        </p>
+
+        <div class="score-summary-grid">
+          <div class="score-box">
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--purple);">LEVEL 1</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Ponsel di Sekolah</div>
+            <div style="font-family: 'Baloo 2', cursive; font-size: 1.8rem; font-weight: 800; color: var(--blue);">
+              <span id="eval-score-1">0</span> / 7
+            </div>
+          </div>
+
+          <div class="score-box">
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--purple);">LEVEL 2</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Pekerjaan Rumah</div>
+            <div style="font-family: 'Baloo 2', cursive; font-size: 1.8rem; font-weight: 800; color: var(--blue);">
+              <span id="eval-score-2">0</span> / 7
+            </div>
+          </div>
+
+          <div class="score-box">
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--purple);">LEVEL 3</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Media Sosial Remaja</div>
+            <div style="font-family: 'Baloo 2', cursive; font-size: 1.8rem; font-weight: 800; color: var(--blue);">
+              <span id="eval-score-3">0</span> / 7
+            </div>
+          </div>
+        </div>
+
+        <div class="final-grade-banner">
+          <div>
+            <div style="font-size: 0.85rem; opacity: 0.9;">TOTAL SKOR</div>
+            <div style="font-family: 'Baloo 2', cursive; font-size: 2.1rem; font-weight: 800; color: var(--yellow);">
+              <span id="eval-total-score">0</span> / 21
+            </div>
+          </div>
+          <div>
+            <div style="font-size: 0.85rem; opacity: 0.9;">NILAI AKHIR</div>
+            <div style="font-family: 'Baloo 2', cursive; font-size: 2.3rem; font-weight: 800; color: #ffffff;">
+              <span id="eval-final-grade">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="breakdown-stats-grid">
+          <div class="breakdown-stat-card" style="border-color: var(--green);">
+            <div style="font-size: 0.82rem; font-weight: 700; color: var(--green-dark);">JAWABAN BENAR</div>
+            <div style="font-family: 'Baloo 2', cursive; font-size: 1.65rem; font-weight: 800; color: var(--green-dark);">
+              <span id="eval-count-benar">0</span> Soal
+            </div>
+          </div>
+          <div class="breakdown-stat-card" style="border-color: var(--danger);">
+            <div style="font-size: 0.82rem; font-weight: 700; color: var(--danger);">JAWABAN SALAH</div>
+            <div style="font-family: 'Baloo 2', cursive; font-size: 1.65rem; font-weight: 800; color: var(--danger);">
+              <span id="eval-count-salah">0</span> Soal
+            </div>
+          </div>
+          <div class="breakdown-stat-card" style="border-color: var(--yellow-dark);">
+            <div style="font-size: 0.82rem; font-weight: 700; color: #92400E;">TIDAK DIJAWAB</div>
+            <div style="font-family: 'Baloo 2', cursive; font-size: 1.65rem; font-weight: 800; color: #92400E;">
+              <span id="eval-count-kosong">0</span> Soal
+            </div>
+          </div>
+        </div>
+
+        <div class="sync-status-box">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="color:var(--blue); font-size:0.9rem;">Status Penyimpanan Google Sheets:</strong>
+              <span id="sheets-status-pill" class="sync-pill">Belum Terkirim</span>
+            </div>
+            <p id="sync-status-text" style="font-size: 0.83rem; color: var(--text-muted); margin-top: 4px;">
+              ℹ️ Selesaikan seluruh 3 level untuk membuka pembahasan, mengevaluasi Achievement Badges, dan mengirim data.
+            </p>
+          </div>
+          <button id="btn-retry-sheets" class="retry-sync-btn" style="display: none;" onclick="retryGoogleSheetsSync()">
+            ↻ Kirim Ulang Data
+          </button>
+        </div>
+
+        <div id="eval-discussion-container" class="eval-review-section">
+          <!-- Pembahasan seluruh soal per level ditampilkan setelah seluruh 3 level selesai -->
+        </div>
+
+        <div class="nav-footer">
+          <button class="icon-btn" onclick="goToScreen('screen-menu')">
+            <img data-canva-asset="icon-back.png" src="assets/icon-back.png" alt="Kembali" />
+            Kembali ke Menu
+          </button>
+          <button class="btn-quest btn-yellow" onclick="goToScreen('screen-achievement')">
+            Lihat Achievement Badges
+            <img data-canva-asset="icon-achievement.png" src="assets/icon-achievement.png" alt="Badge" style="width: 26px; height: 26px;" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 7: FINAL ACHIEVEMENT (3 BADGES KOMPETENSI)
+  ========================================================== -->
+  <section id="screen-achievement" class="screen">
+    <div class="top-hud">
+      <div class="hud-student">
+        <img data-canva-asset="icon-achievement.png" src="assets/icon-achievement.png" alt="Achievement" style="width: 28px; height: 28px;" />
+        <strong>Aula Penghargaan — Final Achievement</strong>
+      </div>
+      <button class="icon-btn" onclick="goToScreen('screen-menu')">
+        <img data-canva-asset="icon-home.png" src="assets/icon-home.png" alt="Home" />
+        Menu Utama
+      </button>
+    </div>
+
+    <div class="safe-zone">
+      <div class="glass-panel" style="text-align: center;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;">
+          <img data-canva-asset="character-main.png" src="assets/character-main.png" alt="Pemandu" style="width: 75px; height: auto;" />
+          <div style="text-align: left;">
+            <h1 style="color: var(--blue); font-size: 1.75rem;">🏆 Pencapaian Kompetensi Diskusi</h1>
+            <p id="achievement-subtitle" style="font-size: 0.9rem; color: var(--text-muted);">
+              Evaluasi badge dihitung otomatis setelah ketiga level selesai dikerjakan.
+            </p>
+          </div>
+        </div>
+
+        <div class="final-grade-banner" style="margin-top: 14px; margin-bottom: 12px;">
+          <div>
+            <div style="font-size: 0.85rem; opacity: 0.9;">TOTAL SKOR</div>
+            <div style="font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800; color: var(--yellow);">
+              <span id="ach-total-score">0</span> / 21
+            </div>
+          </div>
+          <div>
+            <div style="font-size: 0.85rem; opacity: 0.9;">NILAI AKHIR</div>
+            <div style="font-family: 'Baloo 2', cursive; font-size: 2.2rem; font-weight: 800; color: #ffffff;">
+              <span id="ach-final-grade">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="badges-grid">
+          <!-- Badge 1: Issue Explorer (Min 9/12 Argumen) -->
+          <div id="card-badge-issue" class="badge-card locked">
+            <img data-canva-asset="badge-issue-explorer.png" src="assets/badge-issue-explorer.png" alt="Issue Explorer" />
+            <h3 style="color: var(--blue); font-size: 1.15rem;">Issue Explorer</h3>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 4px 0;">
+              Analisis Argumen (Min. 9 dari 12 benar)
+            </p>
+            <div style="font-weight: 700; font-size: 0.88rem; color: var(--purple);">
+              Capaian: <span id="stat-argumen">0</span>/12
+            </div>
+            <span id="pill-badge-issue" class="badge-pill locked">Belum Terbuka</span>
+          </div>
+
+          <!-- Badge 2: Conjunction Master (Min 5/6 Konjungsi) -->
+          <div id="card-badge-conjunction" class="badge-card locked">
+            <img data-canva-asset="badge-conjunction-master.png" src="assets/badge-conjunction-master.png" alt="Conjunction Master" />
+            <h3 style="color: var(--blue); font-size: 1.15rem;">Conjunction Master</h3>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 4px 0;">
+              Penggunaan Konjungsi (Min. 5 dari 6 benar)
+            </p>
+            <div style="font-weight: 700; font-size: 0.88rem; color: var(--purple);">
+              Capaian: <span id="stat-konjungsi">0</span>/6
+            </div>
+            <span id="pill-badge-conjunction" class="badge-pill locked">Belum Terbuka</span>
+          </div>
+
+          <!-- Badge 3: Fair Conclusion Hero (Min 2/3 Simpulan) -->
+          <div id="card-badge-conclusion" class="badge-card locked">
+            <img data-canva-asset="badge-fair-conclusion.png" src="assets/badge-fair-conclusion.png" alt="Fair Conclusion Hero" />
+            <h3 style="color: var(--blue); font-size: 1.15rem;">Fair Conclusion Hero</h3>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 4px 0;">
+              Evaluasi Simpulan (Min. 2 dari 3 benar)
+            </p>
+            <div style="font-weight: 700; font-size: 0.88rem; color: var(--purple);">
+              Capaian: <span id="stat-simpulan">0</span>/3
+            </div>
+            <span id="pill-badge-conclusion" class="badge-pill locked">Belum Terbuka</span>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="icon-btn" onclick="goToScreen('screen-evaluation')">
+            <img data-canva-asset="icon-back.png" src="assets/icon-back.png" alt="Kembali" />
+            Lihat Skor Nilai
+          </button>
+          <button class="btn-quest btn-green" onclick="goToScreen('screen-menu')">
+            <img data-canva-asset="icon-home.png" src="assets/icon-home.png" alt="Menu" style="width: 24px; height: 24px;" />
+            Kembali ke Menu Utama
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       JAVASCRIPT NAVIGASI, MATERI LEARNING CENTER & KERANGKA DATA
+  ========================================================== -->
+  <script>
+    // Registry Aset Canva (Mendukung folder lokal assets/ maupun fallback otomatis jika dijalankan di pratinjau sandbox)
+    const CANVA_ASSET_NAMES = [
+      'logo-debat-quest.png',
+      'character-main.png',
+      'bg-welcome.png',
+      'bg-permainan.png',
+      'bg-hasil.png',
+      'card-level-1.png',
+      'card-level-2.png',
+      'card-level-3.png',
+      'badge-issue-explorer.png',
+      'badge-conjunction-master.png',
+      'badge-fair-conclusion.png',
+      'feedback-correct.png',
+      'feedback-wrong.png',
+      'icon-home.png',
+      'icon-learning-center.png',
+      'icon-score.png',
+      'icon-achievement.png',
+      'icon-back.png',
+      'icon-next.png'
+    ];
+
+    const resolvedCanvaUrls = {};
+
+    // Konfigurasi Endpoint Google Apps Script (Diisi setelah Web App siap & diuji)
+    const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwglP7IxunHlMmtCguzIfh3X6bvavo4LyVyeuYyA84PTyvb9k-l223VXaZctTUkfQmn/exec';
+
+    const STORAGE_KEYS = {
+      PROGRESS: 'daq_student_progress_v1',
+      PENDING_SUBMISSION: 'daq_pending_submission_v1',
+      SYNC_META: 'daq_sync_meta_v1'
+    };
+
+    // Memeriksa ketersediaan file di folder assets/ saat halaman dimuat
+    function hydrateCanvaAssets() {
+      CANVA_ASSET_NAMES.forEach((filename) => {
+        const localPath = `assets/${filename}`;
+        const probe = new Image();
+        probe.onload = () => {
+          resolvedCanvaUrls[filename] = localPath;
+          applyResolvedAsset(filename, localPath);
+        };
+        probe.onerror = () => {
+          // Jika file lokal tidak ditemukan pada pratinjau web, pertahankan atribut src="assets/..."
+          resolvedCanvaUrls[filename] = localPath;
+        };
+        probe.src = localPath;
+      });
+    }
+
+    function applyResolvedAsset(filename, url) {
+      document.querySelectorAll(`img[data-canva-asset="${filename}"]`).forEach((img) => {
+        img.src = url;
+      });
+      if (filename === 'bg-welcome.png') {
+        document.documentElement.style.setProperty('--bg-welcome-url', `url('${url}')`);
+      } else if (filename === 'bg-permainan.png') {
+        document.documentElement.style.setProperty('--bg-permainan-url', `url('${url}')`);
+      } else if (filename === 'bg-hasil.png') {
+        document.documentElement.style.setProperty('--bg-hasil-url', `url('${url}')`);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateCanvaAssets();
+      restoreProgressFromLocalStorage();
+    });
+
+    // Memungkinkan pengguna memuat file PNG Canva secara langsung (sangat membantu di panel Pratinjau)
+    function handleLocalCanvaUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      let matchedCount = 0;
+      files.forEach((file) => {
+        const cleanName = file.name.trim().toLowerCase();
+        if (CANVA_ASSET_NAMES.includes(cleanName)) {
+          const objectUrl = URL.createObjectURL(file);
+          resolvedCanvaUrls[cleanName] = objectUrl;
+          applyResolvedAsset(cleanName, objectUrl);
+          matchedCount += 1;
+        }
+      });
+
+      const statusEl = document.getElementById('canva-asset-status');
+      if (statusEl) {
+        statusEl.innerHTML = matchedCount > 0
+          ? `✅ <strong>${matchedCount}</strong> aset Canva berhasil dimuat ke tampilan aplikasi!`
+          : `⚠️ Pastikan nama file PNG sesuai daftar aset Canva (misal: <code>logo-debat-quest.png</code>, <code>bg-welcome.png</code>).`;
+      }
+    }
+
+    // State Utama Aplikasi
+    const appState = {
+      studentId: '',
+      nama: '',
+      kelas: '',
+      currentLevel: 1,
+      currentQuestionIdx: 0,
+      currentMateriIdx: 0,
+      levelCompleted: { 1: false, 2: false, 3: false },
+      scores: { 1: 0, 2: 0, 3: 0 },
+      competencyScores: {
+        argumen: 0,   // Maks 12 (Syarat >= 9)
+        konjungsi: 0, // Maks 6  (Syarat >= 5)
+        simpulan: 0   // Maks 3  (Syarat >= 2)
+      },
+      // Penyimpanan detail jawaban & skor per soal (anti-hitung ganda)
+      answersByLevel: {
+        1: Array(7).fill(null),
+        2: Array(7).fill(null),
+        3: Array(7).fill(null)
+      },
+      questionScoresByLevel: {
+        1: Array(7).fill(0),
+        2: Array(7).fill(0),
+        3: Array(7).fill(0)
+      },
+      submissionId: '',
+      submissionStatus: 'Belum Terkirim',
+      lastSyncMessage: ''
+    };
+
+    let isSubmittingToSheets = false;
+
+    function generateParticipantId() {
+      const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+      return 'PART-' + Date.now().toString(36).toUpperCase() + '-' + rand;
+    }
+
+    function generateSubmissionId() {
+      const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+      return 'SUB-' + Date.now().toString(36).toUpperCase() + '-' + rand;
+    }
+
+    function persistProgressToLocalStorage() {
+      try {
+        const snapshot = {
+          studentId: appState.studentId,
+          nama: appState.nama,
+          kelas: appState.kelas,
+          currentLevel: appState.currentLevel,
+          currentQuestionIdx: appState.currentQuestionIdx,
+          levelCompleted: appState.levelCompleted,
+          answersByLevel: appState.answersByLevel,
+          questionScoresByLevel: appState.questionScoresByLevel,
+          submissionId: appState.submissionId,
+          submissionStatus: appState.submissionStatus,
+          lastSyncMessage: appState.lastSyncMessage
+        };
+        localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(snapshot));
+      } catch (e) {
+        // Abaikan jika penyimpanan lokal dibatasi browser
+      }
+    }
+
+    function restoreProgressFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.PROGRESS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.studentId) appState.studentId = parsed.studentId;
+          if (parsed.nama) appState.nama = parsed.nama;
+          if (parsed.kelas) appState.kelas = parsed.kelas;
+          if (typeof parsed.currentLevel === 'number') appState.currentLevel = parsed.currentLevel;
+          if (typeof parsed.currentQuestionIdx === 'number') appState.currentQuestionIdx = parsed.currentQuestionIdx;
+          if (parsed.levelCompleted) {
+            appState.levelCompleted = {
+              1: Boolean(parsed.levelCompleted[1]),
+              2: Boolean(parsed.levelCompleted[2]),
+              3: Boolean(parsed.levelCompleted[3])
+            };
+          }
+          [1, 2, 3].forEach((lvl) => {
+            if (Array.isArray(parsed.answersByLevel?.[lvl]) && parsed.answersByLevel[lvl].length === 7) {
+              appState.answersByLevel[lvl] = parsed.answersByLevel[lvl];
+            }
+            if (Array.isArray(parsed.questionScoresByLevel?.[lvl]) && parsed.questionScoresByLevel[lvl].length === 7) {
+              appState.questionScoresByLevel[lvl] = parsed.questionScoresByLevel[lvl].map(v => (v === 1 ? 1 : 0));
+            }
+          });
+          if (parsed.submissionId) appState.submissionId = parsed.submissionId;
+          if (parsed.submissionStatus) appState.submissionStatus = parsed.submissionStatus;
+          if (parsed.lastSyncMessage) appState.lastSyncMessage = parsed.lastSyncMessage;
+        }
+
+        const metaRaw = localStorage.getItem(STORAGE_KEYS.SYNC_META);
+        if (metaRaw) {
+          const meta = JSON.parse(metaRaw);
+          if (meta.status) appState.submissionStatus = meta.status;
+          if (meta.message) appState.lastSyncMessage = meta.message;
+        }
+
+        const namaInput = document.getElementById('input-nama');
+        const kelasInput = document.getElementById('input-kelas');
+        if (namaInput && appState.nama) namaInput.value = appState.nama;
+        if (kelasInput && appState.kelas) kelasInput.value = appState.kelas;
+
+        document.querySelectorAll('.display-nama-siswa').forEach(el => {
+          el.textContent = appState.nama || 'Siswa';
+        });
+        document.querySelectorAll('.display-kelas-siswa').forEach(el => {
+          el.textContent = appState.kelas || 'IX';
+        });
+
+        syncAllScoreDisplays();
+      } catch (e) {
+        // Abaikan jika JSON tidak valid
+      }
+    }
+
+    function buildSheetsPayload() {
+      recalculateScoresFromStorage();
+      const s1 = appState.scores[1];
+      const s2 = appState.scores[2];
+      const s3 = appState.scores[3];
+      const totalScore = s1 + s2 + s3;
+      const finalGrade = formatFinalGradeDisplay(totalScore);
+      const allDone = appState.levelCompleted[1] && appState.levelCompleted[2] && appState.levelCompleted[3];
+
+      const arg = appState.competencyScores.argumen;
+      const konj = appState.competencyScores.konjungsi;
+      const simp = appState.competencyScores.simpulan;
+
+      const answersRows = [];
+      [1, 2, 3].forEach((lvl) => {
+        questQuestions[lvl].forEach((q, idx) => {
+          const chosen = appState.answersByLevel[lvl][idx];
+          const skor = appState.questionScoresByLevel[lvl][idx] === 1 ? 1 : 0;
+          answersRows.push({
+            level: lvl,
+            kodeSoal: q.id,
+            jawabanSiswa: chosen || 'Tidak Dijawab',
+            kunciJawaban: q.correct,
+            skor
+          });
+        });
+      });
+
+      return {
+        submissionId: appState.submissionId,
+        studentId: appState.studentId,
+        nama: appState.nama,
+        kelas: appState.kelas,
+        timestamp: new Date().toISOString(),
+        scoreLevel1: s1,
+        scoreLevel2: s2,
+        scoreLevel3: s3,
+        totalScore,
+        finalGrade,
+        badges: {
+          issueExplorer: allDone && arg >= 9 ? 'Diperoleh' : 'Belum Diperoleh',
+          conjunctionMaster: allDone && konj >= 5 ? 'Diperoleh' : 'Belum Diperoleh',
+          fairConclusionHero: allDone && simp >= 2 ? 'Diperoleh' : 'Belum Diperoleh'
+        },
+        answers: answersRows
+      };
+    }
+
+    function validatePendingSubmissionPayload(data) {
+      if (!data || typeof data !== 'object') {
+        return { valid: false, reason: 'Payload bukan objek yang valid.' };
+      }
+
+      if (typeof data.submissionId !== 'string' || data.submissionId.trim() === '') {
+        return { valid: false, reason: 'Submission ID tidak tersedia.' };
+      }
+      if (typeof data.studentId !== 'string' || data.studentId.trim() === '') {
+        return { valid: false, reason: 'ID Peserta tidak tersedia.' };
+      }
+      if (typeof data.nama !== 'string' || data.nama.trim() === '') {
+        return { valid: false, reason: 'Nama siswa tidak tersedia.' };
+      }
+      if (typeof data.kelas !== 'string' || data.kelas.trim() === '') {
+        return { valid: false, reason: 'Kelas siswa tidak tersedia.' };
+      }
+      if (typeof data.timestamp !== 'string' || data.timestamp.trim() === '') {
+        return { valid: false, reason: 'Timestamp penyelesaian tidak tersedia.' };
+      }
+
+      if (!Array.isArray(data.answers) || data.answers.length !== 21) {
+        return { valid: false, reason: 'Daftar jawaban harus berjumlah tepat 21 soal.' };
+      }
+
+      const levelCounts = { 1: 0, 2: 0, 3: 0 };
+      const computedLevelSums = { 1: 0, 2: 0, 3: 0 };
+      let computedTotalFromAnswers = 0;
+
+      for (let i = 0; i < data.answers.length; i++) {
+        const item = data.answers[i];
+        if (!item || typeof item !== 'object') {
+          return { valid: false, reason: `Elemen jawaban ke-${i + 1} bukan objek.` };
+        }
+
+        // Validasi level: wajib bilangan bulat dan hanya bernilai 1, 2, atau 3
+        if (!Number.isInteger(item.level) || (item.level !== 1 && item.level !== 2 && item.level !== 3)) {
+          return { valid: false, reason: `Level pada jawaban ke-${i + 1} harus bilangan bulat 1, 2, atau 3.` };
+        }
+
+        // Validasi field wajib teks
+        if (typeof item.kodeSoal !== 'string' || item.kodeSoal.trim() === '') {
+          return { valid: false, reason: `Kode soal pada jawaban ke-${i + 1} tidak valid.` };
+        }
+        if (typeof item.jawabanSiswa !== 'string' || item.jawabanSiswa.trim() === '') {
+          return { valid: false, reason: `Jawaban siswa pada soal ke-${i + 1} tidak valid.` };
+        }
+        if (typeof item.kunciJawaban !== 'string' || item.kunciJawaban.trim() === '') {
+          return { valid: false, reason: `Kunci jawaban pada soal ke-${i + 1} tidak valid.` };
+        }
+
+        // Validasi skor jawaban: wajib bilangan bulat dan hanya bernilai 0 atau 1
+        if (!Number.isInteger(item.skor) || (item.skor !== 0 && item.skor !== 1)) {
+          return { valid: false, reason: `Skor pada jawaban ke-${i + 1} harus bilangan bulat 0 atau 1.` };
+        }
+
+        levelCounts[item.level] += 1;
+        computedLevelSums[item.level] += item.skor;
+        computedTotalFromAnswers += item.skor;
+      }
+
+      // Pastikan tepat 7 jawaban untuk masing-masing level
+      if (levelCounts[1] !== 7 || levelCounts[2] !== 7 || levelCounts[3] !== 7) {
+        return { valid: false, reason: 'Setiap level (1, 2, dan 3) harus memiliki tepat 7 jawaban.' };
+      }
+
+      // Validasi skor setiap level: bilangan bulat 0..7 dan konsisten dengan penjumlahan jawaban level tersebut
+      const s1 = data.scoreLevel1;
+      const s2 = data.scoreLevel2;
+      const s3 = data.scoreLevel3;
+
+      if (!Number.isInteger(s1) || s1 < 0 || s1 > 7 || s1 !== computedLevelSums[1]) {
+        return { valid: false, reason: 'scoreLevel1 tidak valid atau tidak sama dengan jumlah skor jawaban Level 1.' };
+      }
+      if (!Number.isInteger(s2) || s2 < 0 || s2 > 7 || s2 !== computedLevelSums[2]) {
+        return { valid: false, reason: 'scoreLevel2 tidak valid atau tidak sama dengan jumlah skor jawaban Level 2.' };
+      }
+      if (!Number.isInteger(s3) || s3 < 0 || s3 > 7 || s3 !== computedLevelSums[3]) {
+        return { valid: false, reason: 'scoreLevel3 tidak valid atau tidak sama dengan jumlah skor jawaban Level 3.' };
+      }
+
+      // Validasi totalScore: bilangan bulat 0..21 dan konsisten dengan jumlah ketiga level & 21 jawaban
+      const total = data.totalScore;
+      if (
+        !Number.isInteger(total) ||
+        total < 0 ||
+        total > 21 ||
+        total !== s1 + s2 + s3 ||
+        total !== computedTotalFromAnswers
+      ) {
+        return { valid: false, reason: 'totalScore tidak valid atau tidak konsisten dengan skor level dan 21 jawaban.' };
+      }
+
+      if (data.finalGrade === undefined || data.finalGrade === null || String(data.finalGrade).trim() === '') {
+        return { valid: false, reason: 'finalGrade tidak tersedia.' };
+      }
+
+      if (!data.badges || typeof data.badges !== 'object') {
+        return { valid: false, reason: 'Objek badges tidak tersedia.' };
+      }
+      const hasIssueExplorer =
+        data.badges.issueExplorer !== undefined &&
+        data.badges.issueExplorer !== null &&
+        String(data.badges.issueExplorer).trim() !== '';
+      const hasConjunctionMaster =
+        data.badges.conjunctionMaster !== undefined &&
+        data.badges.conjunctionMaster !== null &&
+        String(data.badges.conjunctionMaster).trim() !== '';
+      const hasFairConclusionHero =
+        data.badges.fairConclusionHero !== undefined &&
+        data.badges.fairConclusionHero !== null &&
+        String(data.badges.fairConclusionHero).trim() !== '';
+
+      if (!hasIssueExplorer || !hasConjunctionMaster || !hasFairConclusionHero) {
+        return { valid: false, reason: 'Status ketiga achievement badges belum lengkap.' };
+      }
+
+      return { valid: true, reason: 'OK' };
+    }
+
+    function savePendingSubmissionToLocal(payload) {
+      try {
+        if (!payload || typeof payload !== 'object' || typeof localStorage === 'undefined') {
+          return { ok: false, reason: 'STORAGE_UNAVAILABLE' };
+        }
+
+        const existingRaw = localStorage.getItem(STORAGE_KEYS.PENDING_SUBMISSION);
+        if (existingRaw !== null) {
+          if (typeof existingRaw !== 'string' || existingRaw.trim() === '') {
+            // Nilai bukan null tetapi kosong atau hanya spasi -> anggap tidak valid/rusak, jangan ditimpa atau dihapus
+            return {
+              ok: false,
+              reason: 'CORRUPTED_EXISTING_PENDING',
+              existingSubmissionId: '',
+              detail: 'Data tertunda pada penyimpanan lokal bernilai kosong atau hanya spasi.'
+            };
+          }
+
+          let existingParsed = null;
+          try {
+            existingParsed = JSON.parse(existingRaw);
+          } catch (parseErr) {
+            // Data lama ada tetapi gagal di-parse JSON -> jangan ditimpa atau dihapus
+            return {
+              ok: false,
+              reason: 'CORRUPTED_EXISTING_PENDING',
+              existingSubmissionId: '',
+              detail: 'Format JSON data tertunda tidak dapat dibaca.'
+            };
+          }
+
+          const existingId =
+            existingParsed && typeof existingParsed.submissionId === 'string'
+              ? existingParsed.submissionId.trim()
+              : '';
+          const incomingId =
+            typeof payload.submissionId === 'string' ? payload.submissionId.trim() : '';
+
+          if (!existingId || existingId !== incomingId) {
+            // Jangan menimpa atau menghapus payload lama dengan Submission ID berbeda
+            return {
+              ok: false,
+              reason: 'DIFFERENT_PENDING_EXISTS',
+              existingSubmissionId: existingId
+            };
+          }
+
+          // Submission ID sama: wajib validasi payload lama terlebih dahulu sebelum mengembalikan keberhasilan
+          const existingValidation = validatePendingSubmissionPayload(existingParsed);
+          if (!existingValidation.valid) {
+            // Jangan menimpa atau menghapus payload lama dalam kondisi apa pun
+            return {
+              ok: false,
+              reason: 'CORRUPTED_EXISTING_PENDING',
+              existingSubmissionId: existingId,
+              detail: existingValidation.reason
+            };
+          }
+
+          // Payload lama valid -> pertahankan isinya tanpa menulis ulang dan kembalikan berhasil
+          return {
+            ok: true,
+            reason: 'SAME_SUBMISSION_PRESERVED',
+            existingSubmissionId: existingId
+          };
+        }
+
+        localStorage.setItem(STORAGE_KEYS.PENDING_SUBMISSION, JSON.stringify(payload));
+        try {
+          localStorage.setItem(
+            STORAGE_KEYS.SYNC_META,
+            JSON.stringify({
+              status: appState.submissionStatus,
+              message: appState.lastSyncMessage,
+              submissionId: payload.submissionId || ''
+            })
+          );
+        } catch (metaErr) {
+          // Kegagalan metadata tidak membatalkan penyimpanan payload utama
+        }
+
+        return { ok: true, reason: 'SAVED_NEW' };
+      } catch (e) {
+        return { ok: false, reason: 'STORAGE_ERROR' };
+      }
+    }
+
+    function clearPendingSubmissionFromLocal() {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.PENDING_SUBMISSION);
+        localStorage.setItem(STORAGE_KEYS.SYNC_META, JSON.stringify({
+          status: 'Berhasil Terkirim',
+          message: appState.lastSyncMessage,
+          submissionId: appState.submissionId
+        }));
+      } catch (e) {
+        // Abaikan error storage
+      }
+    }
+
+    function updateSheetsStatusUI() {
+      const pill = document.getElementById('sheets-status-pill');
+      const text = document.getElementById('sync-status-text');
+      const retryBtn = document.getElementById('btn-retry-sheets');
+      const allDone = appState.levelCompleted[1] && appState.levelCompleted[2] && appState.levelCompleted[3];
+
+      if (!pill || !text) return;
+
+      pill.classList.remove('sending', 'synced', 'failed');
+
+      if (!allDone) {
+        pill.textContent = 'Belum Terkirim';
+        text.textContent = 'ℹ️ Selesaikan seluruh 3 level untuk membuka pembahasan, mengevaluasi Achievement Badges, dan mengirim data.';
+        if (retryBtn) retryBtn.style.display = 'none';
+        return;
+      }
+
+      if (appState.submissionStatus === 'Sedang Mengirim') {
+        pill.textContent = 'Sedang Mengirim';
+        pill.classList.add('sending');
+        text.textContent = appState.lastSyncMessage || '⏳ Sedang mengirim hasil pengerjaan ke Google Sheets...';
+        if (retryBtn) retryBtn.style.display = 'none';
+      } else if (appState.submissionStatus === 'Berhasil Terkirim') {
+        pill.textContent = 'Berhasil Terkirim';
+        pill.classList.add('synced');
+        text.textContent = appState.lastSyncMessage || `✓ Data berhasil tersimpan (ID: ${appState.submissionId}).`;
+        if (retryBtn) retryBtn.style.display = 'none';
+      } else {
+        pill.textContent = 'Belum Terkirim';
+        pill.classList.add('failed');
+        text.textContent = appState.lastSyncMessage || '⚠️ Data tersimpan aman di penyimpanan lokal browser. Silakan kirim ulang ketika koneksi tersedia atau endpoint sudah dikonfigurasi.';
+        if (retryBtn) retryBtn.style.display = 'inline-flex';
+      }
+    }
+
+    async function submitResultsToGoogleSheets(isRetry = false) {
+      // Cegah pengiriman ganda yang berjalan bersamaan
+      if (isSubmittingToSheets) return;
+
+      let payload = null;
+
+      if (isRetry) {
+        // Pengiriman ulang (isRetry === true) tidak bergantung pada appState.levelCompleted;
+        // wajib membaca & memvalidasi payload asli dari STORAGE_KEYS.PENDING_SUBMISSION
+        try {
+          if (typeof localStorage === 'undefined') {
+            throw new Error('Penyimpanan lokal browser tidak tersedia.');
+          }
+          const pendingRaw = localStorage.getItem(STORAGE_KEYS.PENDING_SUBMISSION);
+          if (pendingRaw === null || pendingRaw.trim() === '') {
+            throw new Error('Data tertunda tidak ditemukan di penyimpanan lokal.');
+          }
+
+          const parsedPending = JSON.parse(pendingRaw);
+          if (!parsedPending || typeof parsedPending !== 'object') {
+            throw new Error('Data tertunda bernilai kosong atau bukan objek yang valid.');
+          }
+
+          const validation = validatePendingSubmissionPayload(parsedPending);
+          if (!validation.valid) {
+            throw new Error(validation.reason);
+          }
+
+          payload = parsedPending;
+          if (!appState.submissionId && payload.submissionId) {
+            appState.submissionId = payload.submissionId;
+          }
+          if (!appState.studentId && payload.studentId) {
+            appState.studentId = payload.studentId;
+          }
+        } catch (readErr) {
+          // Pertahankan payload asli untuk pemeriksaan; jangan membentuk payload baru atau memanggil fetch()
+          isSubmittingToSheets = false;
+          appState.submissionStatus = 'Belum Terkirim';
+          appState.lastSyncMessage =
+            '⚠️ Pengiriman ulang dihentikan: ' +
+            (readErr.message || 'Data tertunda tidak ditemukan atau tidak valid.') +
+            ' Data lokal tetap dipertahankan untuk pemeriksaan.';
+          persistProgressToLocalStorage();
+          updateSheetsStatusUI();
+          return;
+        }
+      } else {
+        // Pengiriman pertama (isRetry === false) tetap mensyaratkan ketiga level selesai
+        const allDone = appState.levelCompleted[1] && appState.levelCompleted[2] && appState.levelCompleted[3];
+        if (!allDone) {
+          updateSheetsStatusUI();
+          return;
+        }
+
+        // Cegah pengiriman ulang otomatis jika hasil dengan Submission ID ini sudah berstatus Berhasil Terkirim
+        if (appState.submissionStatus === 'Berhasil Terkirim' && appState.submissionId) {
+          updateSheetsStatusUI();
+          return;
+        }
+
+        if (!appState.studentId) {
+          appState.studentId = generateParticipantId();
+        }
+        if (!appState.submissionId) {
+          appState.submissionId = generateSubmissionId();
+        }
+
+        const candidatePayload = buildSheetsPayload();
+        const candidateValidation = validatePendingSubmissionPayload(candidatePayload);
+        if (!candidateValidation.valid) {
+          isSubmittingToSheets = false;
+          appState.submissionStatus = 'Belum Terkirim';
+          appState.lastSyncMessage =
+            '⚠️ Pengiriman pertama dihentikan karena validasi data gagal: ' + candidateValidation.reason;
+          persistProgressToLocalStorage();
+          updateSheetsStatusUI();
+          return;
+        }
+
+        const saveResult = savePendingSubmissionToLocal(candidatePayload);
+        if (!saveResult || saveResult.ok !== true) {
+          isSubmittingToSheets = false;
+          appState.submissionStatus = 'Belum Terkirim';
+          if (saveResult && saveResult.reason === 'DIFFERENT_PENDING_EXISTS') {
+            const oldIdInfo = saveResult.existingSubmissionId
+              ? ` (Submission ID: ${saveResult.existingSubmissionId})`
+              : '';
+            appState.lastSyncMessage =
+              `⚠️ Masih terdapat data pengerjaan sebelumnya${oldIdInfo} yang belum berhasil dikirim ke Google Sheets. ` +
+              'Data lama tetap dipertahankan dan tidak ditimpa; silakan selesaikan pengiriman data sebelumnya terlebih dahulu.';
+          } else if (saveResult && saveResult.reason === 'CORRUPTED_EXISTING_PENDING') {
+            const detailInfo = saveResult.detail ? ` (${saveResult.detail})` : '';
+            appState.lastSyncMessage =
+              `⚠️ Ditemukan data tertunda sebelumnya pada penyimpanan lokal yang tidak valid${detailInfo}. ` +
+              'Data tersebut dipertahankan tanpa ditimpa dan pengiriman baru dihentikan untuk pemeriksaan.';
+          } else {
+            appState.lastSyncMessage =
+              '⚠️ Gagal menyimpan data ke penyimpanan lokal browser. Pengiriman dihentikan karena cadangan lokal belum berhasil dibuat.';
+          }
+          persistProgressToLocalStorage();
+          updateSheetsStatusUI();
+          return;
+        }
+
+        // Wajib membaca ulang dari STORAGE_KEYS.PENDING_SUBMISSION dan memvalidasinya (tanpa fallback ke candidatePayload)
+        try {
+          const reloadedRaw = localStorage.getItem(STORAGE_KEYS.PENDING_SUBMISSION);
+          if (reloadedRaw === null || reloadedRaw.trim() === '') {
+            throw new Error('Hasil pembacaan ulang dari penyimpanan lokal kosong.');
+          }
+          const reloadedParsed = JSON.parse(reloadedRaw);
+          if (!reloadedParsed || typeof reloadedParsed !== 'object') {
+            throw new Error('Hasil pembacaan ulang bernilai null atau bukan objek.');
+          }
+          const reloadValidation = validatePendingSubmissionPayload(reloadedParsed);
+          if (!reloadValidation.valid) {
+            throw new Error(reloadValidation.reason);
+          }
+          payload = reloadedParsed;
+        } catch (reloadErr) {
+          isSubmittingToSheets = false;
+          appState.submissionStatus = 'Belum Terkirim';
+          appState.lastSyncMessage =
+            '⚠️ Pengiriman dihentikan karena verifikasi baca ulang dari penyimpanan lokal gagal: ' +
+            (reloadErr.message || 'Data lokal tidak dapat diverifikasi.') +
+            ' Data lokal tetap dipertahankan.';
+          persistProgressToLocalStorage();
+          updateSheetsStatusUI();
+          return;
+        }
+      }
+
+      isSubmittingToSheets = true;
+      appState.submissionStatus = 'Sedang Mengirim';
+      appState.lastSyncMessage = `⏳ Sedang mengirim data (Submission ID: ${payload.submissionId})...`;
+      persistProgressToLocalStorage();
+      updateSheetsStatusUI();
+
+      if (!GOOGLE_APPS_SCRIPT_URL) {
+        isSubmittingToSheets = false;
+        appState.submissionStatus = 'Belum Terkirim';
+        appState.lastSyncMessage =
+          '⚠️ Endpoint Google Apps Script belum dikonfigurasi. Data aman di penyimpanan lokal browser (siap dikirim ulang).';
+        persistProgressToLocalStorage();
+        updateSheetsStatusUI();
+        return;
+      }
+
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        isSubmittingToSheets = false;
+        appState.submissionStatus = 'Belum Terkirim';
+        appState.lastSyncMessage =
+          '⚠️ Koneksi internet tidak tersedia. Data tetap tersimpan di penyimpanan lokal browser.';
+        persistProgressToLocalStorage();
+        updateSheetsStatusUI();
+        return;
+      }
+
+      try {
+        const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error('Respons HTTP ' + response.status);
+        }
+
+        const result = await response.json();
+        if (!result || typeof result !== 'object') {
+          throw new Error('Respons server tidak tersedia atau tidak valid.');
+        }
+        if (result.success !== true) {
+          throw new Error(result.message || 'Server gagal mengonfirmasi penyimpanan.');
+        }
+        if (typeof result.submissionId !== 'string' || result.submissionId !== payload.submissionId) {
+          throw new Error('Submission ID pada respons server tidak cocok dengan data yang dikirim.');
+        }
+
+        appState.submissionStatus = 'Berhasil Terkirim';
+        appState.lastSyncMessage = `✓ Berhasil Terkirim ke Google Sheets (Submission ID: ${payload.submissionId}).`;
+        clearPendingSubmissionFromLocal();
+        persistProgressToLocalStorage();
+      } catch (err) {
+        appState.submissionStatus = 'Belum Terkirim';
+        appState.lastSyncMessage =
+          '⚠️ Pengiriman gagal/tertunda. Data tetap tersimpan di penyimpanan lokal browser untuk dikirim ulang.';
+        persistProgressToLocalStorage();
+      } finally {
+        isSubmittingToSheets = false;
+        updateSheetsStatusUI();
+      }
+    }
+
+    function retryGoogleSheetsSync() {
+      submitResultsToGoogleSheets(true);
+    }
+
+    // Enam Materi Learning Center Lengkap Sesuai Naskah Pengguna (Tahap 4)
+    const learningMaterials = [
+      {
+        id: 1,
+        title: "Mengenal Teks Diskusi",
+        subtitle: "Pengertian, Tujuan, Ciri-Ciri, dan Struktur Teks Diskusi",
+        icon: "assets/character-main.png",
+        cardSummary: "Memahami pengertian, tujuan, ciri-ciri, serta empat struktur utama teks diskusi.",
+        htmlContent: `
+          <div class="lc-section">
+            <h3 class="lc-section-title">A. Pengertian Teks Diskusi</h3>
+            <p>Teks diskusi adalah teks yang membahas suatu isu atau permasalahan dari dua atau lebih sudut pandang yang berbeda. Dalam teks diskusi, terdapat pendapat yang mendukung suatu isu (pro) dan pendapat yang menentang atau mengkritisi isu tersebut (kontra).</p>
+            <p style="margin-top:6px;">Melalui teks diskusi, pembaca diajak untuk memahami berbagai pandangan sebelum mengambil keputusan atau menyusun simpulan terhadap suatu permasalahan.</p>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">B. Tujuan Teks Diskusi</h3>
+            <p>Teks diskusi memiliki beberapa tujuan, yaitu:</p>
+            <ol class="lc-list">
+              <li>Menyajikan berbagai pandangan terhadap suatu isu atau permasalahan.</li>
+              <li>Membantu pembaca memahami alasan yang mendukung maupun menentang suatu pendapat.</li>
+              <li>Melatih kemampuan berpikir kritis dalam menilai suatu permasalahan.</li>
+              <li>Mendorong pembaca mempertimbangkan suatu isu secara logis dan objektif sebelum mengambil simpulan.</li>
+            </ol>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">C. Ciri-Ciri Teks Diskusi</h3>
+            <p>Teks diskusi memiliki ciri-ciri sebagai berikut:</p>
+            <ol class="lc-list">
+              <li>Membahas suatu isu atau permasalahan yang dapat diperdebatkan.</li>
+              <li>Menyajikan pendapat yang mendukung (pro) dan menentang (kontra).</li>
+              <li>Memuat alasan atau bukti yang mendukung pendapat.</li>
+              <li>Menggunakan bahasa yang jelas, logis, dan objektif.</li>
+              <li>Diakhiri dengan simpulan yang mempertimbangkan berbagai pandangan.</li>
+            </ol>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">D. Struktur Teks Diskusi</h3>
+            <p>Teks diskusi umumnya memiliki empat bagian utama:</p>
+            <div class="lc-card-grid-2">
+              <div class="lc-subcard isu">
+                <strong>1. Isu:</strong> Bagian yang memperkenalkan permasalahan atau topik yang akan dibahas.
+              </div>
+              <div class="lc-subcard pro">
+                <strong>2. Argumen Mendukung (Pro):</strong> Bagian yang menyajikan alasan atau pendapat yang mendukung isu.
+              </div>
+              <div class="lc-subcard kontra">
+                <strong>3. Argumen Menentang (Kontra):</strong> Bagian yang menyajikan alasan atau pendapat yang menentang atau mengkritisi isu.
+              </div>
+              <div class="lc-subcard simpulan">
+                <strong>4. Simpulan:</strong> Bagian yang berisi rangkuman pembahasan dan pandangan akhir terhadap isu.
+              </div>
+            </div>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">E. Contoh Teks Diskusi</h3>
+            <div class="lc-subcard isu" style="margin-bottom:10px;">
+              <strong>Isu: Penggunaan Ponsel di Sekolah</strong><br/>
+              Penggunaan ponsel di lingkungan sekolah menjadi salah satu isu yang sering diperdebatkan. Sebagian pihak berpendapat bahwa ponsel dapat membantu kegiatan belajar, sedangkan pihak lain menganggap ponsel dapat mengganggu konsentrasi siswa.
+            </div>
+            <div class="lc-card-grid-2">
+              <div class="lc-subcard pro">
+                <strong>Argumen Mendukung (Pro)</strong><br/>
+                Ponsel dapat membantu siswa memperoleh informasi tambahan yang berkaitan dengan materi pembelajaran. Melalui ponsel, siswa dapat mengakses sumber belajar digital, mencari informasi, dan berkomunikasi dengan guru ketika diperlukan.
+              </div>
+              <div class="lc-subcard kontra">
+                <strong>Argumen Menentang (Kontra)</strong><br/>
+                Di sisi lain, penggunaan ponsel yang tidak terkontrol dapat mengganggu konsentrasi siswa. Siswa mungkin lebih tertarik membuka media sosial atau bermain gim daripada memperhatikan pembelajaran.
+              </div>
+            </div>
+            <div class="lc-subcard simpulan" style="margin-top:10px;">
+              <strong>Simpulan</strong><br/>
+              Ponsel memiliki manfaat sekaligus risiko dalam kegiatan pembelajaran. Oleh karena itu, penggunaan ponsel di sekolah perlu diatur dengan jelas agar dapat mendukung pembelajaran tanpa mengganggu konsentrasi siswa.
+            </div>
+          </div>
+
+          <div class="lc-remember-box">
+            <h3 class="lc-section-title" style="color:#92400E;">📌 F. Hal yang Perlu Diingat</h3>
+            <ul class="lc-list">
+              <li>Teks diskusi membahas suatu isu dari berbagai sudut pandang.</li>
+              <li>Argumen pro merupakan pendapat yang mendukung isu.</li>
+              <li>Argumen kontra merupakan pendapat yang menentang atau mengkritisi isu.</li>
+              <li>Simpulan disusun dengan mempertimbangkan berbagai argumen yang telah dibahas.</li>
+              <li>Tujuan diskusi bukan sekadar memenangkan perdebatan, melainkan memahami suatu permasalahan secara lebih menyeluruh.</li>
+            </ul>
+          </div>
+
+          <div class="lc-reflection-box">
+            <h3 class="lc-section-title" style="color:#166534;">💡 G. Tantangan Refleksi (Belajar Mandiri)</h3>
+            <p><strong>Bacalah pertanyaan berikut dan pikirkan jawabanmu!</strong></p>
+            <p style="margin:6px 0; font-weight:600;">Mengapa suatu permasalahan perlu dilihat dari sudut pandang pro dan kontra sebelum kita mengambil keputusan?</p>
+            <p>Coba pikirkan bagaimana dua orang dapat memiliki pendapat berbeda terhadap suatu permasalahan, tetapi keduanya mungkin memiliki alasan yang dapat dipertimbangkan.</p>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        title: "Memahami Argumen Pro dan Kontra",
+        subtitle: "Unsur Klaim, Alasan, Bukti, serta Ciri Argumen yang Kuat",
+        icon: "assets/badge-issue-explorer.png",
+        cardSummary: "Membedakan argumen pro dan kontra serta mengenali unsur klaim, alasan, dan bukti.",
+        htmlContent: `
+          <div class="lc-section">
+            <h3 class="lc-section-title">A. Pengertian Argumen Pro dan Kontra</h3>
+            <p>Dalam teks diskusi, argumen merupakan pendapat yang disertai alasan untuk mendukung atau menanggapi suatu isu.</p>
+            <p style="margin-top:6px;">Terdapat dua jenis argumen utama, yaitu:</p>
+            <div class="lc-card-grid-2">
+              <div class="lc-subcard pro">
+                <strong>1. Argumen Pro:</strong> Pendapat yang mendukung atau menyetujui suatu isu.
+              </div>
+              <div class="lc-subcard kontra">
+                <strong>2. Argumen Kontra:</strong> Pendapat yang menentang, tidak menyetujui, atau mengkritisi suatu isu.
+              </div>
+            </div>
+            <p style="margin-top:8px;">Argumen kontra tidak selalu berarti menolak seluruh gagasan. Seseorang dapat menerima sebagian manfaat suatu gagasan, tetapi tetap mengkritisi kelemahan atau risiko yang ditimbulkannya.</p>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">B. Unsur-Unsur Argumen</h3>
+            <p>Argumen yang baik umumnya terdiri atas tiga unsur berikut:</p>
+            <div class="lc-card-grid-3">
+              <div class="lc-subcard">
+                <strong>1. Klaim:</strong><br/>Pernyataan atau pendapat utama yang disampaikan seseorang.
+              </div>
+              <div class="lc-subcard">
+                <strong>2. Alasan:</strong><br/>Penjelasan yang mendukung klaim.
+              </div>
+              <div class="lc-subcard">
+                <strong>3. Bukti:</strong><br/>Data, fakta, contoh, atau informasi yang memperkuat alasan.
+              </div>
+            </div>
+            <p style="margin-top:8px;">Ketiga unsur tersebut saling berkaitan. Klaim menyatakan pendapat, alasan menjelaskan mengapa pendapat tersebut disampaikan, sedangkan bukti membantu menunjukkan bahwa pendapat tersebut memiliki dasar yang kuat.</p>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">C. Ciri-Ciri Argumen yang Kuat</h3>
+            <p>Argumen yang kuat memiliki beberapa ciri berikut:</p>
+            <ol class="lc-list">
+              <li>Disampaikan dengan jelas dan mudah dipahami.</li>
+              <li>Memiliki alasan yang logis.</li>
+              <li>Didukung bukti atau informasi yang relevan.</li>
+              <li>Sesuai dengan isu yang sedang dibahas.</li>
+              <li>Tidak menggunakan pernyataan yang berlebihan atau tanpa dasar.</li>
+            </ol>
+            <p style="margin-top:6px;">Argumen yang hanya berisi pendapat tanpa alasan atau bukti cenderung lebih sulit dipercaya.</p>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">D. Contoh Argumen Pro dan Kontra</h3>
+            <p style="font-weight:700; color:var(--purple); margin-bottom:8px;">Isu: Pemberian Pekerjaan Rumah (PR) kepada Siswa</p>
+            <div class="lc-card-grid-2">
+              <div class="lc-subcard pro">
+                <strong>1. Argumen Pro</strong>
+                <p style="margin:6px 0;">Pemberian pekerjaan rumah dapat membantu siswa memahami kembali materi yang telah dipelajari di sekolah. Melalui latihan mandiri, siswa dapat mengetahui bagian materi yang belum dikuasai dan meningkatkan pemahamannya.</p>
+                <strong>Analisis:</strong>
+                <ul class="lc-list">
+                  <li><strong>Klaim:</strong> Pekerjaan rumah membantu siswa memahami materi.</li>
+                  <li><strong>Alasan:</strong> Siswa dapat berlatih secara mandiri.</li>
+                  <li><strong>Bukti atau penguat:</strong> Latihan membantu siswa mengetahui bagian materi yang belum dikuasai.</li>
+                </ul>
+              </div>
+              <div class="lc-subcard kontra">
+                <strong>2. Argumen Kontra</strong>
+                <p style="margin:6px 0;">Pemberian pekerjaan rumah yang terlalu banyak dapat mengurangi waktu istirahat siswa. Selain itu, siswa juga membutuhkan waktu untuk berinteraksi dengan keluarga dan mengikuti kegiatan lain di luar sekolah.</p>
+                <strong>Analisis:</strong>
+                <ul class="lc-list">
+                  <li><strong>Klaim:</strong> Pekerjaan rumah yang terlalu banyak dapat merugikan siswa.</li>
+                  <li><strong>Alasan:</strong> Waktu istirahat dan kegiatan lain menjadi berkurang.</li>
+                  <li><strong>Bukti atau penguat:</strong> Siswa memiliki kebutuhan untuk beristirahat dan melakukan aktivitas di luar pembelajaran.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="lc-remember-box">
+            <h3 class="lc-section-title" style="color:#92400E;">📌 E. Hal yang Perlu Diingat</h3>
+            <ul class="lc-list">
+              <li>Argumen pro mendukung suatu isu, sedangkan argumen kontra menentang atau mengkritisinya.</li>
+              <li>Argumen yang kuat tidak cukup hanya menyampaikan pendapat.</li>
+              <li>Klaim, alasan, dan bukti harus saling berkaitan.</li>
+              <li>Argumen kontra dapat mengkritisi sebagian aspek suatu gagasan tanpa harus menolak seluruh gagasan tersebut.</li>
+              <li>Perbedaan pendapat merupakan bagian penting dalam teks diskusi.</li>
+            </ul>
+          </div>
+
+          <div class="lc-reflection-box">
+            <h3 class="lc-section-title" style="color:#166534;">💡 F. Tantangan Refleksi (Belajar Mandiri)</h3>
+            <p><strong>Perhatikan pernyataan berikut!</strong></p>
+            <p style="margin:6px 0; font-style:italic; background:#ffffff; padding:10px; border-radius:10px; border:1px solid #BBF7D0;">"Ponsel sebaiknya diperbolehkan digunakan dalam pembelajaran karena siswa dapat mengakses berbagai sumber informasi untuk memperdalam pemahaman materi."</p>
+            <p><strong>Pikirkan pertanyaan berikut:</strong></p>
+            <ol class="lc-list">
+              <li>Apa klaim yang disampaikan dalam pernyataan tersebut?</li>
+              <li>Apa alasan yang digunakan untuk mendukung klaim tersebut?</li>
+              <li>Apakah kamu dapat menemukan bukti yang dapat memperkuat argumen tersebut?</li>
+            </ol>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        title: "Fakta, Opini, dan Relevansi Bukti",
+        subtitle: "Membedakan Fakta-Opini serta Menguji Keterkaitan Bukti",
+        icon: "assets/icon-learning-center.png",
+        cardSummary: "Memahami perbedaan fakta dan opini serta cara menilai relevansi dan kredibilitas bukti.",
+        htmlContent: `
+          <div class="lc-section">
+            <h3 class="lc-section-title">A. Pengertian Fakta dan Opini</h3>
+            <p>Dalam teks diskusi, argumen dapat memuat fakta dan opini. Keduanya perlu dikenali agar pembaca dapat menilai kekuatan suatu pendapat.</p>
+            <div class="lc-card-grid-2">
+              <div class="lc-subcard pro">
+                <strong>1. Fakta</strong>
+                <p style="margin:4px 0;">Fakta adalah informasi atau pernyataan yang kebenarannya dapat diperiksa melalui data, pengamatan, dokumen, atau sumber yang dapat dipercaya.</p>
+                <p><strong>Contoh:</strong> "Perpustakaan sekolah menyediakan buku pelajaran, buku cerita, dan berbagai sumber bacaan lainnya."</p>
+                <p style="font-size:0.86rem; margin-top:4px;">Pernyataan tersebut dapat diperiksa dengan mengamati koleksi perpustakaan sekolah.</p>
+              </div>
+              <div class="lc-subcard isu">
+                <strong>2. Opini</strong>
+                <p style="margin:4px 0;">Opini adalah pendapat, pandangan, atau penilaian seseorang terhadap suatu hal. Opini dapat berbeda antara satu orang dengan orang lainnya.</p>
+                <p><strong>Contoh:</strong> "Perpustakaan sekolah merupakan tempat paling nyaman untuk belajar."</p>
+                <p style="font-size:0.86rem; margin-top:4px;">Pernyataan tersebut merupakan opini karena kenyamanan dapat dinilai secara berbeda oleh setiap orang.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">B. Perbedaan Fakta dan Opini</h3>
+            <p>Perhatikan perbedaan berikut:</p>
+            <table class="lc-table">
+              <thead>
+                <tr>
+                  <th>Aspek</th>
+                  <th>Fakta</th>
+                  <th>Opini</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Pengertian</strong></td>
+                  <td>Informasi yang dapat diperiksa kebenarannya</td>
+                  <td>Pendapat atau penilaian seseorang</td>
+                </tr>
+                <tr>
+                  <td><strong>Dasar</strong></td>
+                  <td>Data, pengamatan, atau sumber informasi</td>
+                  <td>Pandangan atau penilaian</td>
+                </tr>
+                <tr>
+                  <td><strong>Kebenaran</strong></td>
+                  <td>Dapat diuji atau diverifikasi</td>
+                  <td>Dapat berbeda antara individu</td>
+                </tr>
+                <tr>
+                  <td><strong>Contoh</strong></td>
+                  <td>Sekolah memiliki perpustakaan</td>
+                  <td>Perpustakaan sekolah sangat menarik</td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="margin-top:6px;">Penting untuk diingat bahwa pernyataan yang memuat angka belum tentu otomatis menjadi fakta. Sumber dan kebenaran informasi tetap perlu diperiksa.</p>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">C. Pengertian Relevansi Bukti</h3>
+            <p>Relevansi bukti adalah tingkat kesesuaian suatu bukti dengan klaim atau pendapat yang sedang didukung.</p>
+            <p style="margin-top:6px;">Bukti dikatakan relevan apabila isi informasi tersebut memiliki hubungan langsung dan dapat membantu memperkuat klaim.</p>
+            <p style="margin-top:6px;">Sebaliknya, bukti tidak relevan apabila informasi yang disampaikan tidak berhubungan dengan klaim yang sedang dibahas.</p>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">D. Contoh Relevansi Bukti</h3>
+            <p style="font-weight:700; color:var(--purple); margin-bottom:8px;">Klaim: Media sosial dapat mengembangkan kreativitas remaja.</p>
+            <div class="lc-card-grid-2">
+              <div class="lc-subcard pro">
+                <strong>✅ Bukti 1 (Relevan):</strong>
+                <p style="margin:6px 0;">"Media sosial menyediakan fitur untuk mengunggah dan membagikan karya berupa tulisan, gambar, maupun video."</p>
+                <p style="font-size:0.88rem;"><strong>Analisis:</strong> Bukti tersebut relevan karena menunjukkan adanya fasilitas yang dapat digunakan remaja untuk menghasilkan dan membagikan karya kreatif.</p>
+              </div>
+              <div class="lc-subcard kontra">
+                <strong>❌ Bukti 2 (Tidak Relevan):</strong>
+                <p style="margin:6px 0;">"Banyak remaja menggunakan sepatu berwarna putih."</p>
+                <p style="font-size:0.88rem;"><strong>Analisis:</strong> Bukti tersebut tidak relevan karena informasi mengenai warna sepatu tidak memiliki hubungan langsung dengan kemampuan media sosial dalam mengembangkan kreativitas.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">E. Cara Menilai Relevansi Bukti</h3>
+            <p>Untuk mengetahui apakah suatu bukti relevan, lakukan beberapa langkah berikut:</p>
+            <ol class="lc-list">
+              <li>Identifikasi klaim atau pendapat yang sedang dibahas.</li>
+              <li>Perhatikan informasi yang digunakan sebagai bukti.</li>
+              <li>Tanyakan apakah informasi tersebut memiliki hubungan langsung dengan klaim.</li>
+              <li>Periksa apakah bukti tersebut benar-benar membantu memperkuat pendapat.</li>
+              <li>Periksa juga kebenaran dan kredibilitas sumber informasi.</li>
+            </ol>
+            <p style="margin-top:6px;">Perlu diingat, bukti yang relevan belum tentu benar atau dapat dipercaya. Oleh karena itu, relevansi dan kredibilitas bukti perlu diperiksa secara bersamaan.</p>
+          </div>
+
+          <div class="lc-remember-box">
+            <h3 class="lc-section-title" style="color:#92400E;">📌 F. Hal yang Perlu Diingat</h3>
+            <ul class="lc-list">
+              <li>Fakta merupakan informasi yang kebenarannya dapat diperiksa.</li>
+              <li>Opini merupakan pendapat atau penilaian seseorang.</li>
+              <li>Angka atau data tidak otomatis menjadikan suatu pernyataan sebagai fakta yang benar.</li>
+              <li>Bukti yang relevan harus memiliki hubungan dengan klaim.</li>
+              <li>Bukti yang relevan juga perlu diperiksa kebenaran dan sumbernya.</li>
+              <li>Argumen yang kuat membutuhkan bukti yang relevan dan dapat dipercaya.</li>
+            </ul>
+          </div>
+
+          <div class="lc-reflection-box">
+            <h3 class="lc-section-title" style="color:#166534;">💡 G. Tantangan Refleksi (Belajar Mandiri)</h3>
+            <p><strong>Bacalah pernyataan berikut!</strong></p>
+            <p style="margin:6px 0; font-style:italic; background:#ffffff; padding:10px; border-radius:10px; border:1px solid #BBF7D0;">"Memberikan pekerjaan rumah dapat melatih tanggung jawab siswa karena mereka belajar menyelesaikan tugas secara mandiri sesuai batas waktu yang ditentukan."</p>
+            <p><strong>Pikirkan pertanyaan berikut:</strong></p>
+            <ol class="lc-list">
+              <li>Apa klaim yang disampaikan dalam pernyataan tersebut?</li>
+              <li>Bagian manakah yang menunjukkan alasan pendukung?</li>
+              <li>Informasi atau bukti apa yang dapat digunakan untuk memperkuat klaim tersebut?</li>
+              <li>Apakah bukti yang kamu pilih memiliki hubungan langsung dengan klaim?</li>
+            </ol>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        title: "Konjungsi dalam Teks Diskusi",
+        subtitle: "Konjungsi Pertentangan, Sebab-Akibat, dan Penyimpulan",
+        icon: "assets/badge-conjunction-master.png",
+        cardSummary: "Menguasai penggunaan kata penghubung pertentangan, sebab-akibat, dan penyimpulan.",
+        htmlContent: `
+          <div class="lc-section">
+            <h3 class="lc-section-title">A. Pengertian Konjungsi</h3>
+            <p>Konjungsi adalah kata penghubung yang digunakan untuk menghubungkan kata, frasa, klausa, atau kalimat. Dalam teks diskusi, konjungsi berfungsi membantu pembaca memahami hubungan antara satu gagasan dengan gagasan lainnya.</p>
+            <p style="margin-top:6px;">Penggunaan konjungsi yang tepat membuat argumen dalam teks diskusi menjadi lebih runtut, jelas, dan mudah dipahami.</p>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">B. Jenis-Jenis Konjungsi dalam Teks Diskusi</h3>
+            <p>Dalam teks diskusi, terdapat beberapa jenis konjungsi yang sering digunakan, yaitu:</p>
+            <div class="lc-card-grid-3">
+              <div class="lc-subcard kontra">
+                <strong>1. Konjungsi Pertentangan</strong>
+                <p style="font-size:0.88rem; margin:6px 0;">Konjungsi pertentangan digunakan untuk menghubungkan dua gagasan yang memiliki makna berlawanan atau berbeda.</p>
+                <p style="font-size:0.88rem;"><strong>Contoh konjungsi:</strong></p>
+                <ul class="lc-list" style="font-size:0.88rem; margin-bottom:6px;">
+                  <li>Tetapi</li>
+                  <li>Namun</li>
+                  <li>Sedangkan</li>
+                  <li>Sebaliknya</li>
+                </ul>
+                <p style="font-size:0.86rem; background:#ffffff; padding:8px; border-radius:8px;">
+                  <strong>Contoh kalimat:</strong><br/>
+                  "Ponsel dapat membantu siswa mencari informasi pembelajaran. <span class="conj-highlight">Namun</span>, penggunaan ponsel yang tidak terkontrol dapat mengganggu konsentrasi."<br/>
+                  <em>Kata "namun" menunjukkan adanya pertentangan antara manfaat ponsel dan risiko penggunaannya.</em>
+                </p>
+              </div>
+
+              <div class="lc-subcard isu">
+                <strong>2. Konjungsi Sebab-Akibat</strong>
+                <p style="font-size:0.88rem; margin:6px 0;">Konjungsi sebab-akibat digunakan untuk menunjukkan hubungan antara suatu peristiwa atau keadaan dengan akibat yang ditimbulkannya.</p>
+                <p style="font-size:0.88rem;"><strong>Contoh konjungsi:</strong></p>
+                <ul class="lc-list" style="font-size:0.88rem; margin-bottom:6px;">
+                  <li>Karena</li>
+                  <li>Sebab</li>
+                  <li>Sehingga</li>
+                  <li>Akibatnya</li>
+                </ul>
+                <p style="font-size:0.86rem; background:#ffffff; padding:8px; border-radius:8px;">
+                  <strong>Contoh kalimat:</strong><br/>
+                  "Sebagian siswa menggunakan ponsel saat guru menjelaskan materi <span class="conj-highlight">sehingga</span> konsentrasi belajar mereka terganggu."<br/>
+                  <em>Kata "sehingga" menunjukkan akibat dari penggunaan ponsel saat pembelajaran berlangsung.</em>
+                </p>
+              </div>
+
+              <div class="lc-subcard simpulan">
+                <strong>3. Konjungsi Penyimpulan</strong>
+                <p style="font-size:0.88rem; margin:6px 0;">Konjungsi penyimpulan digunakan untuk menghubungkan uraian atau argumen dengan simpulan yang diperoleh dari pembahasan.</p>
+                <p style="font-size:0.88rem;"><strong>Contoh konjungsi:</strong></p>
+                <ul class="lc-list" style="font-size:0.88rem; margin-bottom:6px;">
+                  <li>Jadi</li>
+                  <li>Dengan demikian</li>
+                  <li>Oleh karena itu</li>
+                </ul>
+                <p style="font-size:0.86rem; background:#ffffff; padding:8px; border-radius:8px;">
+                  <strong>Contoh kalimat:</strong><br/>
+                  "Ponsel memiliki manfaat dan risiko dalam pembelajaran. <span class="conj-highlight">Oleh karena itu</span>, penggunaannya di sekolah perlu diatur dengan baik."<br/>
+                  <em>Kata "oleh karena itu" menghubungkan pembahasan sebelumnya dengan simpulan atau tindakan yang disarankan.</em>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">C. Contoh Penggunaan Konjungsi dalam Paragraf</h3>
+            <p>Perhatikan paragraf berikut!</p>
+            <div class="lc-subcard" style="background:#ffffff; margin:8px 0;">
+              "Media sosial dapat membantu remaja memperoleh informasi dan mengembangkan kreativitas. <span class="conj-highlight">Namun</span>, tidak semua informasi yang beredar di media sosial dapat dipercaya. Remaja perlu memeriksa kebenaran informasi sebelum membagikannya <span class="conj-highlight">karena</span> informasi yang tidak terverifikasi dapat menimbulkan kesalahpahaman. <span class="conj-highlight">Dengan demikian</span>, penggunaan media sosial perlu disertai kemampuan literasi digital."
+            </div>
+            <p><strong>Analisis konjungsi:</strong></p>
+            <ol class="lc-list">
+              <li><strong>Namun:</strong> Menunjukkan hubungan pertentangan antara manfaat media sosial dan risiko informasi yang tidak dapat dipercaya.</li>
+              <li><strong>Karena:</strong> Menunjukkan hubungan sebab yang menjelaskan alasan perlunya memeriksa informasi.</li>
+              <li><strong>Dengan demikian:</strong> Menunjukkan simpulan berdasarkan uraian sebelumnya.</li>
+            </ol>
+          </div>
+
+          <div class="lc-remember-box">
+            <h3 class="lc-section-title" style="color:#92400E;">📌 D. Hal yang Perlu Diingat</h3>
+            <ul class="lc-list">
+              <li>Konjungsi merupakan kata penghubung antargagasan.</li>
+              <li>Konjungsi pertentangan menunjukkan perbedaan atau pertentangan gagasan.</li>
+              <li>Konjungsi sebab-akibat menunjukkan hubungan antara penyebab dan akibat.</li>
+              <li>Konjungsi penyimpulan digunakan untuk mengantarkan simpulan.</li>
+              <li>Pemilihan konjungsi harus disesuaikan dengan hubungan makna antarkalimat atau antargagasan.</li>
+              <li>Memahami fungsi konjungsi lebih penting daripada sekadar menghafalkan kata-katanya.</li>
+            </ul>
+          </div>
+
+          <div class="lc-reflection-box">
+            <h3 class="lc-section-title" style="color:#166534;">💡 E. Tantangan Refleksi (Belajar Mandiri)</h3>
+            <p><strong>Perhatikan kalimat berikut!</strong></p>
+            <p style="margin:6px 0; font-style:italic; background:#ffffff; padding:10px; border-radius:10px; border:1px solid #BBF7D0;">"Penggunaan ponsel dapat membantu siswa memperoleh informasi pembelajaran, ______ penggunaan yang berlebihan dapat mengganggu konsentrasi."</p>
+            <p><strong>Pikirkan pertanyaan berikut:</strong></p>
+            <ol class="lc-list">
+              <li>Hubungan makna apa yang terdapat dalam kalimat tersebut?</li>
+              <li>Konjungsi apa yang paling tepat untuk melengkapi bagian yang kosong?</li>
+              <li>Mengapa konjungsi tersebut lebih tepat dibandingkan konjungsi lainnya?</li>
+            </ol>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        title: "Mengenali Kelemahan Penalaran",
+        subtitle: "Generalisasi Berlebihan, Kesimpulan Mutlak, dan Bukti Tidak Relevan",
+        icon: "assets/feedback-wrong.png",
+        cardSummary: "Mendeteksi kekeliruan penalaran agar mampu mengevaluasi argumen secara kritis.",
+        htmlContent: `
+          <div class="lc-section">
+            <h3 class="lc-section-title">A. Pengertian Penalaran</h3>
+            <p>Penalaran adalah proses berpikir untuk menghubungkan informasi, alasan, dan bukti sehingga seseorang dapat menghasilkan pendapat atau simpulan yang logis.</p>
+            <p style="margin-top:6px;">Dalam teks diskusi, penalaran digunakan untuk menjelaskan mengapa suatu pendapat dapat diterima atau perlu dipertimbangkan.</p>
+            <p style="margin-top:6px;">Penalaran yang baik harus memiliki hubungan yang jelas antara klaim, alasan, bukti, dan simpulan.</p>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">B. Pengertian Kelemahan Penalaran</h3>
+            <p>Kelemahan penalaran adalah kekeliruan dalam menghubungkan alasan, bukti, atau informasi sehingga pendapat atau simpulan yang dihasilkan menjadi kurang tepat.</p>
+            <p style="margin-top:6px;">Kelemahan penalaran dapat menyebabkan suatu argumen terlihat meyakinkan, padahal dasar pemikirannya belum cukup kuat.</p>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">C. Bentuk-Bentuk Kelemahan Penalaran</h3>
+            <p>Berikut beberapa bentuk kelemahan penalaran yang perlu dikenali dalam teks diskusi:</p>
+            <div class="lc-card-grid-3">
+              <div class="lc-subcard kontra">
+                <strong>1. Generalisasi Berlebihan</strong>
+                <p style="font-size:0.88rem; margin:6px 0;">Generalisasi berlebihan terjadi ketika seseorang membuat kesimpulan yang terlalu luas berdasarkan contoh atau informasi yang terbatas.</p>
+                <div style="font-size:0.86rem; background:#ffffff; padding:8px; border-radius:8px; margin-bottom:6px;">
+                  <strong>Contoh:</strong><br/>
+                  "Seorang siswa di kelas tidak mengerjakan pekerjaan rumah. Jadi, semua siswa di sekolah tersebut tidak bertanggung jawab."
+                </div>
+                <p style="font-size:0.85rem;"><strong>Analisis:</strong> Pernyataan tersebut merupakan generalisasi berlebihan karena kesimpulan tentang semua siswa dibuat hanya berdasarkan perilaku satu orang siswa.</p>
+              </div>
+
+              <div class="lc-subcard isu">
+                <strong>2. Kesimpulan Terlalu Mutlak</strong>
+                <p style="font-size:0.88rem; margin:6px 0;">Kesimpulan terlalu mutlak terjadi ketika seseorang menyampaikan simpulan yang bersifat menyeluruh tanpa mempertimbangkan kondisi, pengecualian, atau sudut pandang lain.</p>
+                <div style="font-size:0.86rem; background:#ffffff; padding:8px; border-radius:8px; margin-bottom:6px;">
+                  <strong>Contoh:</strong><br/>
+                  "Semua penggunaan media sosial pasti memberikan dampak buruk bagi remaja."
+                </div>
+                <p style="font-size:0.85rem;"><strong>Analisis:</strong> Pernyataan tersebut terlalu mutlak karena tidak semua penggunaan media sosial memberikan dampak yang sama. Media sosial juga dapat digunakan untuk belajar, memperoleh informasi, dan mengembangkan kreativitas.</p>
+              </div>
+
+              <div class="lc-subcard">
+                <strong>3. Bukti Tidak Relevan</strong>
+                <p style="font-size:0.88rem; margin:6px 0;">Bukti tidak relevan terjadi ketika seseorang menggunakan informasi yang tidak memiliki hubungan langsung dengan klaim atau pendapat yang sedang dibahas.</p>
+                <div style="font-size:0.86rem; background:#ffffff; padding:8px; border-radius:8px; margin-bottom:6px;">
+                  <strong>Contoh:</strong><br/>
+                  Klaim: "Membaca buku dapat meningkatkan pengetahuan siswa."<br/>
+                  Bukti: "Sebagian besar siswa di sekolah tersebut menggunakan sepatu berwarna hitam."
+                </div>
+                <p style="font-size:0.85rem;"><strong>Analisis:</strong> Informasi tentang warna sepatu tidak memiliki hubungan langsung dengan peningkatan pengetahuan melalui kegiatan membaca. Oleh karena itu, bukti tersebut tidak relevan untuk mendukung klaim.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">D. Cara Mengevaluasi Penalaran</h3>
+            <p>Untuk mengetahui apakah suatu argumen memiliki penalaran yang kuat, perhatikan beberapa hal berikut:</p>
+            <ol class="lc-list">
+              <li>Periksa apakah alasan yang disampaikan sesuai dengan klaim.</li>
+              <li>Periksa apakah bukti yang digunakan relevan dengan pendapat.</li>
+              <li>Perhatikan apakah simpulan sesuai dengan informasi dan bukti yang tersedia.</li>
+              <li>Pertimbangkan apakah terdapat sudut pandang lain yang belum diperhatikan.</li>
+              <li>Waspadai penggunaan kata-kata mutlak seperti "semua", "pasti", dan "tidak pernah" apabila tidak didukung alasan atau bukti yang memadai.</li>
+            </ol>
+            <p style="margin-top:6px;">Dengan mengevaluasi hal-hal tersebut, pembaca dapat menilai apakah suatu argumen disusun berdasarkan penalaran yang logis.</p>
+          </div>
+
+          <div class="lc-remember-box">
+            <h3 class="lc-section-title" style="color:#92400E;">📌 E. Hal yang Perlu Diingat</h3>
+            <ul class="lc-list">
+              <li>Penalaran menghubungkan informasi, alasan, bukti, dan simpulan.</li>
+              <li>Generalisasi berlebihan terjadi ketika kesimpulan terlalu luas berdasarkan informasi terbatas.</li>
+              <li>Kesimpulan terlalu mutlak mengabaikan kondisi atau kemungkinan lain.</li>
+              <li>Bukti tidak relevan merupakan informasi yang tidak berhubungan dengan klaim.</li>
+              <li>Argumen yang kuat harus memiliki hubungan logis antara klaim, alasan, bukti, dan simpulan.</li>
+              <li>Jangan langsung menerima suatu pendapat hanya karena disampaikan dengan kalimat yang meyakinkan.</li>
+            </ul>
+          </div>
+
+          <div class="lc-reflection-box">
+            <h3 class="lc-section-title" style="color:#166534;">💡 F. Tantangan Refleksi (Belajar Mandiri)</h3>
+            <p><strong>Bacalah pernyataan berikut!</strong></p>
+            <p style="margin:6px 0; font-style:italic; background:#ffffff; padding:10px; border-radius:10px; border:1px solid #BBF7D0;">"Seorang siswa tidak mengerjakan pekerjaan rumah karena lebih memilih bermain gim. Oleh karena itu, seluruh siswa yang bermain gim pasti tidak bertanggung jawab terhadap tugas sekolah."</p>
+            <p><strong>Pikirkan pertanyaan berikut:</strong></p>
+            <ol class="lc-list">
+              <li>Apa kesimpulan yang disampaikan dalam pernyataan tersebut?</li>
+              <li>Apakah kesimpulan tersebut didasarkan pada informasi yang cukup?</li>
+              <li>Kelemahan penalaran apa yang terdapat dalam pernyataan tersebut?</li>
+              <li>Bagaimana cara memperbaiki pernyataan tersebut agar lebih logis dan tidak berlebihan?</li>
+            </ol>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        title: "Menyusun dan Mengevaluasi Simpulan",
+        subtitle: "Karakteristik, Langkah Menyusun, dan Evaluasi Simpulan Berimbang",
+        icon: "assets/badge-fair-conclusion.png",
+        cardSummary: "Menyusun serta mengevaluasi simpulan teks diskusi yang objektif, logis, dan berimbang.",
+        htmlContent: `
+          <div class="lc-section">
+            <h3 class="lc-section-title">A. Pengertian Simpulan</h3>
+            <p>Simpulan adalah pernyataan yang merangkum inti pembahasan berdasarkan informasi, alasan, dan bukti yang telah disampaikan.</p>
+            <p style="margin-top:6px;">Dalam teks diskusi, simpulan disusun setelah mempertimbangkan berbagai pandangan, baik yang mendukung (pro) maupun yang menentang (kontra) suatu isu.</p>
+            <p style="margin-top:6px;">Simpulan yang baik tidak hanya mengulang pendapat, tetapi juga menunjukkan pemahaman terhadap keseluruhan pembahasan.</p>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">B. Karakteristik Simpulan yang Baik</h3>
+            <p>Simpulan dalam teks diskusi harus memiliki beberapa karakteristik berikut:</p>
+            <div class="lc-card-grid-2">
+              <div class="lc-subcard"><strong>1. Objektif:</strong> Tidak hanya mengutamakan pendapat pribadi, tetapi mempertimbangkan informasi dan argumen yang telah dibahas.</div>
+              <div class="lc-subcard"><strong>2. Logis:</strong> Memiliki hubungan yang masuk akal dengan alasan dan bukti yang disampaikan.</div>
+              <div class="lc-subcard"><strong>3. Berimbang:</strong> Mempertimbangkan berbagai sudut pandang sesuai dengan kekuatan alasan dan bukti yang tersedia.</div>
+              <div class="lc-subcard"><strong>4. Relevan:</strong> Tetap berhubungan dengan isu atau permasalahan yang sedang dibahas.</div>
+            </div>
+            <div class="lc-subcard" style="margin-top:10px;">
+              <strong>5. Tidak Berlebihan:</strong> Tidak membuat pernyataan yang terlalu luas atau mutlak tanpa dasar yang memadai.
+            </div>
+            <p style="margin-top:8px;">Perlu diingat, simpulan yang berimbang tidak harus memberikan porsi yang sama kepada argumen pro dan kontra. Simpulan perlu mempertimbangkan kekuatan alasan dan bukti dari setiap sudut pandang.</p>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">C. Langkah-Langkah Menyusun Simpulan</h3>
+            <p>Untuk menyusun simpulan yang baik dalam teks diskusi, lakukan langkah-langkah berikut:</p>
+            <ol class="lc-list">
+              <li><strong>Identifikasi isu:</strong> Pahami permasalahan utama yang sedang dibahas.</li>
+              <li><strong>Temukan argumen pro:</strong> Perhatikan alasan dan bukti yang mendukung isu.</li>
+              <li><strong>Temukan argumen kontra:</strong> Perhatikan alasan dan bukti yang menentang atau mengkritisi isu.</li>
+              <li><strong>Pertimbangkan seluruh informasi:</strong> Bandingkan kekuatan alasan dan bukti dari berbagai sudut pandang.</li>
+              <li><strong>Susun simpulan:</strong> Buat pernyataan akhir yang logis, objektif, dan sesuai dengan pembahasan.</li>
+            </ol>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">D. Contoh Menyusun Simpulan</h3>
+            <p style="font-weight:700; color:var(--purple); margin-bottom:8px;">Isu: Pemberian Pekerjaan Rumah (PR) kepada Siswa</p>
+            <div class="lc-card-grid-2">
+              <div class="lc-subcard pro">
+                <strong>Argumen Pro:</strong><br/>
+                Pekerjaan rumah dapat membantu siswa memahami materi pembelajaran melalui latihan mandiri. Selain itu, PR dapat melatih tanggung jawab dan kemampuan siswa dalam mengatur waktu.
+              </div>
+              <div class="lc-subcard kontra">
+                <strong>Argumen Kontra:</strong><br/>
+                Pemberian PR yang terlalu banyak dapat menyebabkan siswa kelelahan dan mengurangi waktu istirahat. Selain itu, tidak semua siswa memiliki kondisi dan fasilitas belajar yang sama di rumah.
+              </div>
+            </div>
+            <div class="lc-subcard simpulan" style="margin-top:10px;">
+              <strong>Simpulan:</strong><br/>
+              Pemberian pekerjaan rumah tetap bermanfaat untuk membantu pemahaman materi dan melatih kemandirian siswa. Namun, jumlah dan tingkat kesulitan tugas perlu disesuaikan dengan tujuan pembelajaran serta kondisi siswa agar tidak mengganggu waktu istirahat dan kegiatan lainnya.
+            </div>
+            <div class="lc-subcard" style="margin-top:10px; background:#ffffff;">
+              <strong>Analisis Simpulan:</strong><br/>
+              Simpulan tersebut mempertimbangkan manfaat PR dalam pembelajaran sekaligus memperhatikan risiko pemberian tugas yang berlebihan. Pernyataan akhir tidak menolak seluruh pemberian PR, tetapi menekankan pentingnya penyesuaian jumlah dan tingkat kesulitan tugas.
+            </div>
+          </div>
+
+          <div class="lc-section">
+            <h3 class="lc-section-title">E. Cara Mengevaluasi Simpulan</h3>
+            <p>Untuk menilai apakah suatu simpulan sudah baik, perhatikan beberapa pertanyaan berikut:</p>
+            <ol class="lc-list">
+              <li>Apakah simpulan menjawab isu yang sedang dibahas?</li>
+              <li>Apakah simpulan mempertimbangkan argumen pro dan kontra?</li>
+              <li>Apakah simpulan sesuai dengan alasan dan bukti yang tersedia?</li>
+              <li>Apakah simpulan disampaikan secara objektif dan logis?</li>
+              <li>Apakah simpulan menghindari pernyataan yang terlalu mutlak atau berlebihan?</li>
+            </ol>
+            <p style="margin-top:6px;">Jika simpulan memenuhi pertanyaan tersebut, simpulan tersebut dapat dinilai telah disusun dengan lebih baik.</p>
+          </div>
+
+          <div class="lc-remember-box">
+            <h3 class="lc-section-title" style="color:#92400E;">📌 F. Hal yang Perlu Diingat</h3>
+            <ul class="lc-list">
+              <li>Simpulan merupakan rangkuman inti pembahasan berdasarkan informasi dan argumen.</li>
+              <li>Simpulan harus mempertimbangkan berbagai sudut pandang.</li>
+              <li>Simpulan yang berimbang tidak selalu berarti memberikan porsi yang sama kepada semua pendapat.</li>
+              <li>Kekuatan alasan dan bukti perlu menjadi pertimbangan dalam menyusun simpulan.</li>
+              <li>Simpulan yang baik harus objektif, logis, relevan, dan tidak berlebihan.</li>
+              <li>Simpulan bukan sekadar mengulang argumen, melainkan menunjukkan hasil pertimbangan terhadap keseluruhan pembahasan.</li>
+            </ul>
+          </div>
+
+          <div class="lc-reflection-box">
+            <h3 class="lc-section-title" style="color:#166534;">💡 G. Tantangan Refleksi (Belajar Mandiri)</h3>
+            <p><strong>Perhatikan isu berikut!</strong></p>
+            <p style="margin:6px 0; font-style:italic; background:#ffffff; padding:10px; border-radius:10px; border:1px solid #BBF7D0;">"Penggunaan media sosial bagi remaja memiliki manfaat dan risiko. Media sosial dapat membantu remaja memperoleh informasi, mengembangkan kreativitas, dan berkomunikasi. Namun, penggunaan yang tidak terkontrol dapat menyebabkan penyebaran informasi yang keliru, mengganggu konsentrasi, dan mendorong kebiasaan membandingkan diri dengan orang lain."</p>
+            <p><strong>Pikirkan pertanyaan berikut:</strong></p>
+            <ol class="lc-list">
+              <li>Apa saja manfaat penggunaan media sosial bagi remaja?</li>
+              <li>Apa saja risiko yang perlu diperhatikan?</li>
+              <li>Bagaimana cara menyusun simpulan yang mempertimbangkan kedua sudut pandang tersebut?</li>
+              <li>Menurutmu, mengapa penggunaan media sosial perlu disertai literasi digital dan pengendalian diri?</li>
+            </ol>
+          </div>
+        `
+      }
+    ];
+
+    // Seluruh 21 Soal Quest Challenge (7 Soal per Level, Urutan & Redaksi Dipertahankan Utuh)
+    const questQuestions = {
+      1: [
+        {
+          id: "L1-Q1",
+          heading: "SOAL 1 — MENGIDENTIFIKASI ARGUMEN PRO",
+          category: "Analisis Argumen",
+          competency: "argumen",
+          prompt: `Perhatikan pernyataan berikut!\n"Penggunaan ponsel di sekolah dapat mendukung kegiatan pembelajaran karena siswa dapat mengakses berbagai sumber informasi digital yang berkaitan dengan materi pelajaran."\nBerdasarkan pernyataan tersebut, alasan yang menunjukkan bahwa penggunaan ponsel merupakan hal yang mendukung pembelajaran adalah ...`,
+          options: {
+            A: "Ponsel memungkinkan siswa mencari informasi tambahan untuk memperdalam pemahaman materi.",
+            B: "Ponsel membuat siswa lebih mudah mengakses permainan selama pembelajaran.",
+            C: "Ponsel menyebabkan siswa tidak perlu memperhatikan penjelasan guru.",
+            D: "Ponsel membuat seluruh kegiatan pembelajaran harus dilakukan secara daring."
+          },
+          correct: "A",
+          feedbackCorrect: "Tepat sekali! Pernyataan tersebut merupakan argumen pro karena menunjukkan manfaat ponsel dalam mendukung pembelajaran, yaitu membantu siswa memperoleh informasi tambahan.",
+          feedbackWrong: "Belum tepat. Perhatikan kembali klaim dalam pernyataan. Argumen tersebut membahas manfaat ponsel untuk memperoleh informasi yang mendukung pemahaman materi, bukan untuk mengganggu pembelajaran."
+        },
+        {
+          id: "L1-Q2",
+          heading: "SOAL 2 — MENGIDENTIFIKASI ARGUMEN KONTRA",
+          category: "Analisis Argumen",
+          competency: "argumen",
+          prompt: `Perhatikan pernyataan berikut!\n"Penggunaan ponsel yang tidak terkontrol selama pembelajaran dapat mengganggu konsentrasi siswa. Siswa mungkin lebih tertarik membuka media sosial atau bermain gim daripada memperhatikan penjelasan guru."\nPernyataan yang paling tepat menunjukkan argumen kontra berdasarkan teks tersebut adalah ...`,
+          options: {
+            A: "Ponsel membantu siswa mencari sumber belajar tambahan.",
+            B: "Ponsel memudahkan siswa berkomunikasi dengan guru.",
+            C: "Penggunaan ponsel yang tidak terkontrol dapat mengalihkan perhatian siswa dari kegiatan pembelajaran.",
+            D: "Ponsel dapat digunakan untuk mengakses materi pembelajaran digital."
+          },
+          correct: "C",
+          feedbackCorrect: "Benar! Argumen tersebut termasuk kontra karena menjelaskan dampak negatif penggunaan ponsel yang tidak terkontrol, yaitu terganggunya konsentrasi siswa.",
+          feedbackWrong: "Belum tepat. Ingat, argumen kontra berisi pendapat yang menentang atau mengkritisi suatu isu. Carilah pilihan yang menunjukkan risiko penggunaan ponsel dalam pembelajaran."
+        },
+        {
+          id: "L1-Q3",
+          heading: "SOAL 3 — MENGANALISIS ARGUMEN PRO",
+          category: "Analisis Argumen",
+          competency: "argumen",
+          prompt: `Dalam sebuah diskusi, seorang siswa menyampaikan pendapat berikut:\n"Ponsel sebaiknya dapat digunakan dalam pembelajaran dengan pengawasan guru karena dapat mempermudah komunikasi antara guru dan siswa ketika kegiatan belajar berlangsung."\nAlasan yang paling sesuai untuk memperkuat argumen pro tersebut adalah ...`,
+          options: {
+            A: "Ponsel dapat digunakan siswa untuk mengakses hiburan ketika guru sedang menjelaskan materi.",
+            B: "Guru dapat membagikan informasi dan memberikan arahan pembelajaran kepada siswa melalui sarana komunikasi digital.",
+            C: "Semua siswa akan memperoleh nilai tinggi apabila menggunakan ponsel di sekolah.",
+            D: "Penggunaan ponsel membuat siswa tidak perlu lagi berdiskusi secara langsung dengan guru."
+          },
+          correct: "B",
+          feedbackCorrect: "Hebat! Pilihan B memperkuat argumen karena menunjukkan hubungan langsung antara penggunaan ponsel dan kemudahan komunikasi dalam kegiatan pembelajaran.",
+          feedbackWrong: "Belum tepat. Pilih alasan yang benar-benar mendukung klaim tentang kemudahan komunikasi antara guru dan siswa. Hindari pernyataan yang tidak relevan atau terlalu berlebihan."
+        },
+        {
+          id: "L1-Q4",
+          heading: "SOAL 4 — MENGANALISIS ARGUMEN KONTRA",
+          category: "Analisis Argumen",
+          competency: "argumen",
+          prompt: `Perhatikan pendapat berikut!\n"Penggunaan ponsel sebagai sumber informasi pembelajaran perlu dibatasi karena tidak semua informasi yang ditemukan melalui internet dapat dipastikan kebenarannya."\nAlasan yang paling tepat untuk memperkuat argumen kontra tersebut adalah ...`,
+          options: {
+            A: "Semua informasi di internet selalu benar dan dapat digunakan sebagai sumber belajar.",
+            B: "Ponsel tidak memiliki manfaat apa pun dalam kegiatan pembelajaran.",
+            C: "Siswa tidak membutuhkan informasi tambahan selain penjelasan guru.",
+            D: "Informasi yang tidak diverifikasi dapat menyebabkan siswa menerima dan menggunakan informasi yang keliru."
+          },
+          correct: "D",
+          feedbackCorrect: "Tepat! Pilihan D memperkuat argumen kontra karena menjelaskan risiko penggunaan informasi internet tanpa memeriksa kebenarannya.",
+          feedbackWrong: "Belum tepat. Perhatikan hubungan antara klaim dan alasannya. Permasalahan utama dalam pernyataan tersebut adalah kebenaran informasi yang diperoleh melalui internet."
+        },
+        {
+          id: "L1-Q5",
+          heading: "SOAL 5 — KONJUNGSI PERTENTANGAN",
+          category: "Konjungsi",
+          competency: "konjungsi",
+          prompt: `Perhatikan kalimat berikut!\n"Ponsel dapat membantu siswa memperoleh informasi tambahan untuk pembelajaran. ..., penggunaan ponsel yang tidak terkontrol dapat mengganggu konsentrasi siswa."\nKonjungsi yang paling tepat untuk melengkapi bagian rumpang tersebut adalah ...`,
+          options: {
+            A: "Karena",
+            B: "Namun",
+            C: "Sehingga",
+            D: "Oleh karena itu"
+          },
+          correct: "B",
+          feedbackCorrect: "Benar! Kata \"namun\" merupakan konjungsi pertentangan yang menghubungkan dua gagasan berbeda, yaitu manfaat ponsel dan risiko penggunaannya.",
+          feedbackWrong: "Belum tepat. Perhatikan hubungan makna kedua kalimat. Kalimat pertama membahas manfaat ponsel, sedangkan kalimat kedua menunjukkan sisi yang berlawanan. Pilih konjungsi pertentangan."
+        },
+        {
+          id: "L1-Q6",
+          heading: "SOAL 6 — KONJUNGSI SEBAB-AKIBAT",
+          category: "Konjungsi",
+          competency: "konjungsi",
+          prompt: `Perhatikan kalimat berikut!\n"Beberapa siswa menggunakan ponsel untuk membuka media sosial ketika guru sedang menjelaskan materi. ..., konsentrasi mereka terhadap pembelajaran menjadi terganggu."\nKonjungsi yang paling tepat untuk melengkapi bagian rumpang tersebut adalah ...`,
+          options: {
+            A: "Namun",
+            B: "Sebaliknya",
+            C: "Akibatnya",
+            D: "Sedangkan"
+          },
+          correct: "C",
+          feedbackCorrect: "Tepat sekali! Kata \"akibatnya\" menunjukkan hubungan sebab-akibat. Penggunaan media sosial ketika guru menjelaskan menjadi penyebab terganggunya konsentrasi siswa.",
+          feedbackWrong: "Belum tepat. Kalimat pertama menjelaskan suatu penyebab, sedangkan kalimat kedua menjelaskan dampak yang ditimbulkan. Pilih konjungsi yang menunjukkan akibat."
+        },
+        {
+          id: "L1-Q7",
+          heading: "SOAL 7 — MENGEVALUASI SIMPULAN",
+          category: "Evaluasi Simpulan",
+          competency: "simpulan",
+          prompt: `Perhatikan informasi berikut!\nPenggunaan ponsel di sekolah memiliki beberapa manfaat, seperti membantu siswa mencari informasi tambahan, mengakses sumber belajar digital, dan mempermudah komunikasi dengan guru.\nNamun, penggunaan ponsel yang tidak terkontrol juga dapat mengganggu konsentrasi, mengurangi perhatian terhadap pembelajaran, dan membuat siswa mengakses informasi yang belum tentu benar.\nBerdasarkan informasi tersebut, simpulan yang paling objektif dan berimbang adalah ...`,
+          options: {
+            A: "Ponsel harus dilarang sepenuhnya di sekolah karena selalu memberikan dampak negatif bagi siswa.",
+            B: "Semua siswa sebaiknya menggunakan ponsel selama pembelajaran tanpa adanya pembatasan.",
+            C: "Ponsel dapat mendukung pembelajaran, tetapi penggunaannya perlu diatur dan diawasi agar manfaatnya dapat diperoleh tanpa mengabaikan risiko yang ditimbulkan.",
+            D: "Ponsel tidak memiliki hubungan dengan keberhasilan maupun gangguan dalam kegiatan pembelajaran."
+          },
+          correct: "C",
+          feedbackCorrect: "Luar biasa! Pilihan C merupakan simpulan yang objektif dan berimbang karena mempertimbangkan manfaat serta risiko penggunaan ponsel. Simpulan tersebut juga memberikan solusi yang sesuai dengan informasi dalam pembahasan.",
+          feedbackWrong: "Belum tepat. Simpulan yang baik harus mempertimbangkan argumen pro dan kontra. Hindari simpulan yang terlalu mutlak, hanya memihak satu sudut pandang, atau tidak sesuai dengan informasi yang tersedia."
+        }
+      ],
+      2: [
+        {
+          id: "L2-Q1",
+          heading: "SOAL 1 — MENGANALISIS KEKUATAN ARGUMEN PRO",
+          category: "Analisis Argumen",
+          competency: "argumen",
+          prompt: `Dalam sebuah diskusi mengenai pemberian pekerjaan rumah (PR), seorang siswa menyampaikan pendapat berikut:\n"PR yang dirancang secara terencana dapat membantu siswa memperdalam pemahaman materi. Melalui latihan mandiri, siswa dapat menguji pemahamannya, menemukan bagian yang belum dikuasai, dan memberikan kesempatan kepada guru untuk mengetahui perkembangan belajar siswa."\nAlasan yang paling kuat untuk mendukung argumen tersebut adalah ...`,
+          options: {
+            A: "PR perlu diberikan setiap hari agar siswa terbiasa mengerjakan banyak tugas tanpa mempertimbangkan tingkat kesulitannya.",
+            B: "Latihan mandiri melalui PR dapat membantu siswa mengidentifikasi kesulitan belajar sehingga guru dapat memberikan tindak lanjut pembelajaran yang sesuai.",
+            C: "Siswa yang selalu memperoleh PR pasti memiliki prestasi akademik lebih tinggi dibandingkan siswa yang tidak memperoleh PR.",
+            D: "PR merupakan satu-satunya cara yang dapat digunakan guru untuk mengetahui tingkat pemahaman siswa terhadap materi."
+          },
+          correct: "B",
+          feedbackCorrect: "Tepat sekali! Pilihan B merupakan alasan yang kuat karena menjelaskan hubungan antara latihan mandiri, identifikasi kesulitan belajar, dan tindak lanjut guru. Ketiganya saling mendukung klaim bahwa PR yang dirancang dengan baik dapat membantu proses pembelajaran.",
+          feedbackWrong: "Belum tepat. Perhatikan hubungan antara PR, pemahaman siswa, dan peran guru. Argumen yang kuat harus didukung alasan yang logis dan tidak menggunakan pernyataan berlebihan seperti \"pasti\" atau \"satu-satunya\"."
+        },
+        {
+          id: "L2-Q2",
+          heading: "SOAL 2 — MENGANALISIS ARGUMEN KONTRA",
+          category: "Analisis Argumen",
+          competency: "argumen",
+          prompt: `Perhatikan pendapat berikut!\n"Pemberian PR dalam jumlah berlebihan dapat memberikan dampak kurang baik bagi siswa. Waktu yang seharusnya digunakan untuk beristirahat, berinteraksi dengan keluarga, dan mengembangkan kemampuan di luar akademik justru tersita untuk menyelesaikan tugas sekolah."\nArgumen yang paling tepat untuk memperkuat pendapat kontra tersebut adalah ...`,
+          options: {
+            A: "Semua pekerjaan rumah selalu memberikan dampak negatif bagi perkembangan siswa.",
+            B: "Siswa yang mengerjakan PR setiap hari tidak akan memiliki kesempatan untuk melakukan kegiatan lain.",
+            C: "Beban PR yang tidak terkoordinasi antarmata pelajaran dapat meningkatkan kelelahan siswa dan mengurangi waktu untuk memenuhi kebutuhan istirahat serta kegiatan pengembangan diri.",
+            D: "Kegiatan di luar sekolah lebih penting daripada seluruh kegiatan pembelajaran sehingga PR sebaiknya dihapuskan."
+          },
+          correct: "C",
+          feedbackCorrect: "Benar! Pilihan C memperkuat argumen kontra dengan menjelaskan hubungan antara beban tugas yang tidak terkoordinasi, kelelahan, dan berkurangnya waktu istirahat serta pengembangan diri.",
+          feedbackWrong: "Belum tepat. Carilah alasan yang menjelaskan dampak PR berlebihan secara logis. Hindari pernyataan yang terlalu mutlak atau menyimpulkan bahwa seluruh PR selalu merugikan siswa."
+        },
+        {
+          id: "L2-Q3",
+          heading: "SOAL 3 — MENGANALISIS RELEVANSI ALASAN",
+          category: "Analisis Argumen",
+          competency: "argumen",
+          prompt: `Seorang siswa menyampaikan klaim berikut:\n"Pemberian PR yang terencana dapat melatih tanggung jawab dan kemandirian siswa."\nDari beberapa pilihan berikut, alasan yang paling relevan untuk memperkuat klaim tersebut adalah ...`,
+          options: {
+            A: "PR dapat membuat siswa memiliki lebih banyak buku dan alat tulis di rumah.",
+            B: "Siswa yang memperoleh PR biasanya memiliki waktu belajar lebih panjang daripada siswa lainnya.",
+            C: "Guru dapat memberikan PR dengan jumlah yang berbeda kepada setiap siswa.",
+            D: "Melalui PR, siswa belajar mengatur waktu, menyelesaikan tugas secara mandiri, dan mengumpulkan pekerjaan sesuai batas waktu yang ditentukan."
+          },
+          correct: "D",
+          feedbackCorrect: "Hebat! Pilihan D memiliki hubungan langsung dengan klaim. Kemampuan mengatur waktu, menyelesaikan tugas secara mandiri, dan memenuhi batas waktu merupakan contoh perilaku yang menunjukkan tanggung jawab serta kemandirian.",
+          feedbackWrong: "Belum tepat. Periksa kembali klaim utama tentang tanggung jawab dan kemandirian. Pilih alasan yang secara langsung menunjukkan bagaimana PR dapat melatih kedua kemampuan tersebut."
+        },
+        {
+          id: "L2-Q4",
+          heading: "SOAL 4 — MEMBEDAKAN FAKTA DAN OPINI",
+          category: "Analisis Argumen",
+          competency: "argumen",
+          prompt: `Perhatikan kutipan diskusi berikut!\n"PR yang diberikan secara berlebihan dapat membebani siswa. Dalam satu hari, siswa dapat menerima tugas dari beberapa mata pelajaran yang harus diselesaikan dalam waktu berdekatan. Oleh karena itu, menurut saya, guru perlu mengoordinasikan pemberian tugas agar beban belajar siswa lebih teratur."\nPernyataan yang menunjukkan opini atau saran penulis dalam kutipan tersebut adalah ...`,
+          options: {
+            A: "PR merupakan tugas yang diberikan kepada siswa setelah kegiatan pembelajaran.",
+            B: "Siswa dapat menerima tugas dari beberapa mata pelajaran dalam satu hari.",
+            C: "Guru perlu mengoordinasikan pemberian tugas agar beban belajar siswa lebih teratur.",
+            D: "Tugas dari beberapa mata pelajaran dapat memiliki batas waktu pengumpulan yang berdekatan."
+          },
+          correct: "C",
+          feedbackCorrect: "Tepat! Pilihan C merupakan opini berupa saran penulis mengenai tindakan yang sebaiknya dilakukan guru. Pernyataan tersebut berisi pandangan atau rekomendasi, bukan sekadar informasi yang dapat diperiksa.",
+          feedbackWrong: "Belum tepat. Perhatikan bagian yang menggunakan gagasan \"perlu\". Bagian tersebut menunjukkan saran atau penilaian penulis mengenai tindakan yang sebaiknya dilakukan."
+        },
+        {
+          id: "L2-Q5",
+          heading: "SOAL 5 — KONJUNGSI SEBAB-AKIBAT",
+          category: "Konjungsi",
+          competency: "konjungsi",
+          prompt: `Perhatikan kutipan berikut!\n"Beberapa siswa menerima tugas dari berbagai mata pelajaran dengan batas waktu pengumpulan yang berdekatan. ..., mereka mengalami kesulitan dalam membagi waktu untuk menyelesaikan seluruh tugas."\nKonjungsi yang paling tepat untuk melengkapi bagian rumpang tersebut adalah ...`,
+          options: {
+            A: "Sebaliknya",
+            B: "Oleh karena itu",
+            C: "Namun",
+            D: "Sedangkan"
+          },
+          correct: "B",
+          feedbackCorrect: "Benar! \"Oleh karena itu\" merupakan konjungsi yang digunakan untuk menunjukkan hubungan penyimpulan atau akibat berdasarkan informasi sebelumnya. Dalam kalimat tersebut, kesulitan membagi waktu merupakan akibat dari tugas yang memiliki batas pengumpulan berdekatan.",
+          feedbackWrong: "Belum tepat. Perhatikan hubungan antara kedua kalimat. Kalimat pertama menjelaskan keadaan yang menjadi penyebab, sedangkan kalimat kedua menunjukkan akibat yang ditimbulkan."
+        },
+        {
+          id: "L2-Q6",
+          heading: "SOAL 6 — MENGANALISIS KETEPATAN KONJUNGSI",
+          category: "Konjungsi",
+          competency: "konjungsi",
+          prompt: `Perhatikan paragraf berikut!\n"PR dapat membantu siswa mengulang materi yang telah dipelajari di sekolah. ..., pemberian tugas yang berlebihan dapat mengurangi waktu istirahat siswa. ..., guru perlu mempertimbangkan jumlah dan tingkat kesulitan tugas yang diberikan."\nPasangan konjungsi yang paling tepat untuk melengkapi kedua bagian rumpang tersebut adalah ...`,
+          options: {
+            A: "Karena – Tetapi",
+            B: "Sebaliknya – Sedangkan",
+            C: "Namun – Oleh karena itu",
+            D: "Sehingga – Meskipun"
+          },
+          correct: "C",
+          feedbackCorrect: "Luar biasa! Kata \"namun\" menunjukkan pertentangan antara manfaat PR dan risiko pemberian tugas berlebihan. Sementara itu, \"oleh karena itu\" menghubungkan pembahasan sebelumnya dengan simpulan atau saran yang disampaikan.",
+          feedbackWrong: "Belum tepat. Perhatikan hubungan ketiga gagasan dalam paragraf. Kalimat kedua berisi pertentangan terhadap kalimat pertama, sedangkan kalimat ketiga berisi simpulan atau saran berdasarkan kedua gagasan tersebut."
+        },
+        {
+          id: "L2-Q7",
+          heading: "SOAL 7 — MENGEVALUASI SIMPULAN BERDASARKAN BERBAGAI ARGUMEN",
+          category: "Evaluasi Simpulan",
+          competency: "simpulan",
+          prompt: `Perhatikan informasi hasil diskusi berikut!\nArgumen Pro:\n1. PR dapat membantu siswa memperdalam pemahaman materi melalui latihan mandiri.\n2. PR dapat melatih tanggung jawab dan kemampuan mengatur waktu.\n3. Guru dapat menggunakan hasil PR untuk mengetahui bagian materi yang belum dikuasai siswa.\nArgumen Kontra:\n1. PR yang berlebihan dapat menyebabkan siswa kelelahan dan mengurangi waktu istirahat.\n2. Tugas yang menumpuk dari berbagai mata pelajaran dapat menyulitkan siswa mengatur waktu.\n3. Tidak semua siswa memiliki fasilitas dan kondisi belajar yang sama di rumah.\nBerdasarkan keseluruhan informasi tersebut, simpulan yang paling logis, objektif, dan berimbang adalah ...`,
+          options: {
+            A: "PR harus selalu diberikan dalam jumlah banyak karena semakin banyak tugas, semakin baik pemahaman seluruh siswa.",
+            B: "PR tetap dapat bermanfaat untuk memperkuat pemahaman dan melatih kemandirian, tetapi jumlah, tingkat kesulitan, serta waktu pemberiannya perlu disesuaikan dengan tujuan pembelajaran dan kondisi siswa.",
+            C: "PR sebaiknya dihapuskan sepenuhnya karena seluruh siswa memiliki kondisi dan fasilitas belajar yang berbeda.",
+            D: "Keberhasilan belajar siswa sepenuhnya ditentukan oleh banyaknya PR yang diberikan oleh guru."
+          },
+          correct: "B",
+          feedbackCorrect: "Sangat baik! Pilihan B merupakan simpulan yang berimbang karena mempertimbangkan manfaat PR sekaligus memperhatikan risiko dan perbedaan kondisi siswa. Simpulan tersebut tidak memihak secara berlebihan dan memberikan pertimbangan yang logis.",
+          feedbackWrong: "Belum tepat. Evaluasi kembali seluruh argumen pro dan kontra. Simpulan yang baik harus mempertimbangkan manfaat, risiko, serta kondisi yang berbeda-beda. Hindari simpulan yang terlalu mutlak atau hanya mengambil satu sudut pandang."
+        }
+      ],
+      3: [
+        {
+          id: "L3-Q1",
+          heading: "SOAL 1 — Analisis Kekuatan Argumen (Issue Explorer)",
+          category: "Analisis Argumen",
+          competency: "argumen",
+          prompt: `Sebuah kelompok siswa berpendapat bahwa media sosial dapat memberikan manfaat bagi kegiatan belajar remaja. Mereka menyatakan bahwa media sosial memungkinkan siswa bergabung dengan komunitas belajar, berdiskusi, bertukar informasi, dan memperoleh umpan balik atas hasil pekerjaannya.\nBukti manakah yang paling kuat untuk mendukung argumen tersebut?`,
+          options: {
+            A: "Sebagian besar remaja memiliki akun media sosial untuk berkomunikasi dengan teman-temannya.",
+            B: "Media sosial menyediakan berbagai hiburan yang dapat dinikmati remaja ketika memiliki waktu luang.",
+            C: "Terdapat komunitas pembelajaran di media sosial yang menyediakan ruang diskusi, latihan, dan umpan balik untuk membantu siswa memahami materi pelajaran.",
+            D: "Banyak remaja menggunakan media sosial untuk mengikuti perkembangan tren dan informasi terbaru."
+          },
+          correct: "C",
+          feedbackCorrect: "Tepat sekali! Bukti tersebut paling kuat karena secara langsung menunjukkan bagaimana media sosial dapat mendukung kegiatan belajar melalui diskusi, latihan, dan umpan balik.",
+          feedbackWrong: "Belum tepat. Perhatikan kembali hubungan antara bukti dan klaim. Bukti yang kuat harus secara langsung menunjukkan bahwa media sosial dapat mendukung proses pembelajaran."
+        },
+        {
+          id: "L3-Q2",
+          heading: "SOAL 2 — Mengidentifikasi Generalisasi Berlebihan (Issue Explorer)",
+          category: "Analisis Argumen",
+          competency: "argumen",
+          prompt: `Bacalah pernyataan berikut!\n"Penggunaan media sosial yang tidak terkontrol dapat mengganggu waktu belajar dan konsentrasi sebagian remaja. Oleh sebab itu, semua remaja yang menggunakan media sosial pasti mengalami penurunan prestasi akademik."\nKelemahan utama penalaran dalam pernyataan tersebut adalah ...`,
+          options: {
+            A: "Melakukan generalisasi berlebihan karena menarik kesimpulan tentang semua remaja berdasarkan kondisi yang hanya berlaku pada sebagian pengguna.",
+            B: " Menggunakan bukti yang sepenuhnya relevan untuk mendukung kesimpulan.",
+            C: "Menyampaikan dua argumen yang memiliki hubungan sebab-akibat secara pasti.",
+            D: "Menggunakan fakta yang dapat dibuktikan untuk memperkuat kesimpulan."
+          },
+          correct: "A",
+          feedbackCorrect: "Benar! Pernyataan tersebut melakukan generalisasi berlebihan. Risiko penggunaan media sosial yang tidak terkontrol pada sebagian remaja tidak dapat dijadikan dasar untuk menyimpulkan bahwa semua remaja pasti mengalami penurunan prestasi.",
+          feedbackWrong: "Belum tepat. Cermati penggunaan kata \"semua\" dan \"pasti\". Kesimpulan yang berlaku untuk seluruh kelompok tidak dapat dibuat hanya berdasarkan kondisi sebagian anggota kelompok."
+        },
+        {
+          id: "L3-Q3",
+          heading: "SOAL 3 — Menilai Relevansi Bukti (Issue Explorer)",
+          category: "Analisis Argumen",
+          competency: "argumen",
+          prompt: `Seorang siswa menyampaikan klaim bahwa media sosial dapat menjadi sarana untuk mengembangkan kreativitas remaja.\nBukti manakah yang paling relevan untuk memperkuat klaim tersebut?`,
+          options: {
+            A: "Banyak remaja menggunakan media sosial untuk melihat unggahan teman dan mengikuti perkembangan selebritas.",
+            B: "Media sosial menyediakan fitur untuk mengunggah dan membagikan karya berupa tulisan, gambar, desain, maupun video sehingga remaja dapat mengekspresikan gagasan kreatifnya.",
+            C: "Sebagian besar remaja menggunakan media sosial setiap hari untuk berkomunikasi dengan orang lain.",
+            D: "Media sosial memungkinkan penggunanya mengetahui informasi mengenai berbagai peristiwa yang sedang ramai dibicarakan."
+          },
+          correct: "B",
+          feedbackCorrect: "Sangat baik! Bukti tersebut relevan karena secara langsung menunjukkan fasilitas yang memungkinkan remaja menghasilkan, menampilkan, dan membagikan karya kreatif.",
+          feedbackWrong: "Belum tepat. Ingat, bukti yang relevan harus memiliki hubungan langsung dengan klaim. Pilih bukti yang menunjukkan bagaimana media sosial dapat membantu remaja mengembangkan kreativitas."
+        },
+        {
+          id: "L3-Q4",
+          heading: "SOAL 4 — Mengidentifikasi Kesimpulan Terlalu Mutlak (Issue Explorer)",
+          category: "Analisis Argumen",
+          competency: "argumen",
+          prompt: `Bacalah argumen berikut!\n"Media sosial memungkinkan remaja memperoleh berbagai informasi. Namun, tidak semua informasi yang beredar dapat dipastikan kebenarannya. Oleh karena itu, penggunaan media sosial harus dilarang dalam keadaan apa pun."\nKelemahan utama argumen tersebut adalah ...`,
+          options: {
+            A: "Argumen tidak memiliki isu yang sedang dibahas.",
+            B: "Argumen hanya menyampaikan manfaat media sosial tanpa mempertimbangkan risikonya.",
+            C: "Argumen menggunakan bukti yang sepenuhnya tidak berkaitan dengan isu.",
+            D: "Argumen menghasilkan kesimpulan terlalu mutlak karena risiko informasi yang tidak terverifikasi langsung dijadikan alasan untuk melarang penggunaan media sosial dalam segala keadaan."
+          },
+          correct: "D",
+          feedbackCorrect: "Tepat! Risiko informasi yang tidak terverifikasi memang perlu diperhatikan, tetapi hal tersebut tidak otomatis membuktikan bahwa media sosial harus dilarang dalam segala keadaan. Kesimpulan seharusnya mempertimbangkan kemungkinan penggunaan yang bijak dan bertanggung jawab.",
+          feedbackWrong: "Belum tepat. Perhatikan apakah kesimpulan yang disampaikan sebanding dengan bukti yang tersedia. Risiko tertentu tidak selalu membenarkan larangan secara menyeluruh."
+        },
+        {
+          id: "L3-Q5",
+          heading: "SOAL 5 — Memahami Hubungan Konjungsi (Conjunction Master)",
+          category: "Konjungsi",
+          competency: "konjungsi",
+          prompt: `Perhatikan paragraf berikut!\n"Media sosial menyediakan akses terhadap berbagai informasi pendidikan. ..., tidak semua informasi yang beredar dapat dipastikan kebenarannya. ..., remaja perlu memiliki kemampuan literasi digital agar mampu memilah informasi."\nPasangan konjungsi yang paling tepat untuk melengkapi paragraf tersebut adalah ...`,
+          options: {
+            A: "Karena itu — Sebaliknya",
+            B: "Namun — Oleh karena itu",
+            C: "Selain itu — Meskipun demikian",
+            D: "Sedangkan — Akan tetapi"
+          },
+          correct: "B",
+          feedbackCorrect: "Benar! \"Namun\" menunjukkan hubungan pertentangan antara manfaat media sosial dan risiko informasi yang tidak terverifikasi. \"Oleh karena itu\" menunjukkan hubungan akibat atau simpulan berupa perlunya literasi digital.",
+          feedbackWrong: "Belum tepat. Perhatikan hubungan makna antarkalimat. Kalimat kedua mempertentangkan manfaat dengan risiko, sedangkan kalimat ketiga menyatakan akibat atau tindakan yang perlu dilakukan."
+        },
+        {
+          id: "L3-Q6",
+          heading: "SOAL 6 — Menganalisis Konjungsi dalam Konteks (Conjunction Master)",
+          category: "Konjungsi",
+          competency: "konjungsi",
+          prompt: `Cermati paragraf berikut!\n"Sebagian remaja memanfaatkan media sosial untuk memperoleh informasi dan materi pendidikan. ..., mereka perlu memeriksa sumber informasi sebelum mempercayai atau membagikannya. Hal ini penting ..., informasi yang tidak terverifikasi dapat menimbulkan kesalahpahaman."\nPasangan konjungsi yang paling tepat untuk melengkapi paragraf tersebut adalah ...`,
+          options: {
+            A: "Selain itu — karena",
+            B: "Namun — sehingga",
+            C: "Sebaliknya — akibatnya",
+            D: "Oleh karena itu — tetapi"
+          },
+          correct: "A",
+          feedbackCorrect: "Tepat sekali! \"Selain itu\" menambahkan informasi mengenai tindakan yang perlu dilakukan remaja. \"Karena\" menjelaskan alasan pentingnya memeriksa sumber informasi.",
+          feedbackWrong: "Belum tepat. Kalimat kedua menambahkan tindakan yang perlu dilakukan, sedangkan kalimat ketiga menjelaskan alasan tindakan tersebut penting."
+        },
+        {
+          id: "L3-Q7",
+          heading: "SOAL 7 — Mengevaluasi Simpulan Berimbang (Fair Conclusion Hero)",
+          category: "Evaluasi Simpulan",
+          competency: "simpulan",
+          prompt: `Bacalah rangkaian argumen berikut!\nArgumen yang mendukung:\n1. Media sosial memudahkan remaja memperoleh informasi dan pengetahuan dari berbagai sumber.\n2. Media sosial dapat menjadi sarana untuk mengembangkan kreativitas melalui publikasi karya.\n3. Media sosial membantu remaja berkomunikasi dan membangun jaringan pertemanan.\nArgumen yang menentang:\n1. Informasi yang tidak terverifikasi dapat menyebabkan kesalahpahaman.\n2. Penggunaan media sosial secara berlebihan dapat mengganggu konsentrasi dan waktu belajar.\n3. Kebiasaan membandingkan diri dengan orang lain di media sosial dapat memengaruhi cara remaja menilai dirinya.\nBerdasarkan keseluruhan argumen tersebut, simpulan manakah yang paling objektif dan berimbang?`,
+          options: {
+            A: "Media sosial selalu memberikan dampak positif sehingga seluruh remaja sebaiknya menggunakannya sesering mungkin.",
+            B: "Media sosial lebih banyak memberikan dampak negatif sehingga remaja sebaiknya tidak menggunakannya sama sekali.",
+            C: "Media sosial dapat memberikan manfaat maupun risiko bagi remaja. Dampaknya dipengaruhi oleh tujuan, durasi, dan cara penggunaannya sehingga diperlukan literasi digital serta pengendalian diri.",
+            D: "Media sosial hanya bermanfaat bagi remaja yang memiliki kemampuan akademik tinggi, sedangkan remaja lainnya sebaiknya menghindarinya."
+          },
+          correct: "C",
+          feedbackCorrect: "Luar biasa! Simpulan tersebut mempertimbangkan manfaat dan risiko media sosial tanpa membuat pernyataan yang berlebihan. Simpulan juga menunjukkan bahwa dampak penggunaan media sosial dipengaruhi oleh cara penggunaannya.",
+          feedbackWrong: "Belum tepat. Simpulan yang objektif harus mempertimbangkan argumen pendukung dan penentang. Hindari pernyataan yang terlalu mutlak serta pilih simpulan yang mencerminkan keseluruhan informasi."
+        }
+      ]
+    };
+
+    // Fungsi Navigasi Antar 7 Halaman
+    function goToScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(screenId);
+      if (target) target.classList.add('active');
+
+      syncAllScoreDisplays();
+      if (screenId === 'screen-evaluation') {
+        updateEvaluationUI();
+        submitResultsToGoogleSheets(false);
+      }
+      if (screenId === 'screen-achievement') updateAchievementUI();
+    }
+
+    // Validasi Identitas Siswa di Welcome Screen
+    function startAdventure() {
+      const namaInput = document.getElementById('input-nama').value.trim();
+      const kelasInput = document.getElementById('input-kelas').value.trim();
+      const errEl = document.getElementById('welcome-error');
+
+      if (!namaInput || !kelasInput) {
+        errEl.style.display = 'block';
+        return;
+      }
+
+      errEl.style.display = 'none';
+      const identityChanged = (appState.nama && appState.nama !== namaInput) || (appState.kelas && appState.kelas !== kelasInput);
+      appState.nama = namaInput;
+      appState.kelas = kelasInput;
+      if (!appState.studentId || identityChanged) {
+        appState.studentId = generateParticipantId();
+        appState.submissionId = '';
+        appState.submissionStatus = 'Belum Terkirim';
+        appState.lastSyncMessage = '';
+      }
+
+      document.querySelectorAll('.display-nama-siswa').forEach(el => el.textContent = appState.nama);
+      document.querySelectorAll('.display-kelas-siswa').forEach(el => el.textContent = appState.kelas);
+
+      persistProgressToLocalStorage();
+      goToScreen('screen-instructions');
+    }
+
+    // Fungsi Learning Center
+    function openLearningCenter() {
+      renderLcCards();
+      showLcMenu();
+      goToScreen('screen-learning');
+    }
+
+    function renderLcCards() {
+      const container = document.getElementById('lc-cards-container');
+      container.innerHTML = learningMaterials.map((m, idx) => `
+        <div class="materi-card" onclick="openMateriDetail(${idx})">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="materi-num" style="margin-bottom:0;">Materi ${m.id}</span>
+              <img data-canva-asset="${m.icon.replace('assets/', '')}" src="${m.icon}" alt="Ikon Materi ${m.id}" style="width:36px; height:36px; object-fit:contain;" />
+            </div>
+            <h3 style="color: var(--blue); font-size: 1.1rem; margin-bottom: 6px;">${m.id}. ${m.title}</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">${m.cardSummary}</p>
+          </div>
+          <div style="margin-top: 12px; font-weight: 700; font-size: 0.85rem; color: var(--purple);">
+            Buka Materi →
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function showLcMenu() {
+      document.getElementById('lc-menu-view').style.display = 'block';
+      document.getElementById('lc-detail-view').style.display = 'none';
+    }
+
+    function openMateriDetail(idx) {
+      appState.currentMateriIdx = idx;
+      const m = learningMaterials[idx];
+      document.getElementById('lc-menu-view').style.display = 'none';
+      document.getElementById('lc-detail-view').style.display = 'block';
+
+      const iconEl = document.getElementById('lc-detail-icon');
+      iconEl.setAttribute('data-canva-asset', m.icon.replace('assets/', ''));
+      iconEl.src = m.icon;
+
+      document.getElementById('lc-detail-badge').textContent = `Materi ${m.id} dari 6`;
+      document.getElementById('lc-detail-title').textContent = `${m.id}. ${m.title}`;
+      document.getElementById('lc-detail-subtitle').textContent = m.subtitle;
+      document.getElementById('lc-detail-content').innerHTML = m.htmlContent;
+
+      // Reset posisi scroll ke atas saat berganti materi
+      const detailBox = document.querySelector('.materi-detail-box');
+      if (detailBox) detailBox.scrollTop = 0;
+
+      const prevBtn = document.getElementById('lc-prev-btn');
+      const nextBtn = document.getElementById('lc-next-btn');
+
+      prevBtn.style.visibility = idx === 0 ? 'hidden' : 'visible';
+
+      if (idx === learningMaterials.length - 1) {
+        nextBtn.innerHTML = `Kembali ke Daftar Materi <img data-canva-asset="icon-learning-center.png" src="assets/icon-learning-center.png" alt="Daftar Materi" style="width:24px;height:24px;" />`;
+        nextBtn.onclick = () => showLcMenu();
+      } else {
+        nextBtn.innerHTML = `Selanjutnya <img data-canva-asset="icon-next.png" src="assets/icon-next.png" alt="Selanjutnya" />`;
+        nextBtn.onclick = () => navigateMateri(1);
+      }
+    }
+
+    function navigateMateri(step) {
+      const nextIdx = appState.currentMateriIdx + step;
+      if (nextIdx >= 0 && nextIdx < learningMaterials.length) {
+        openMateriDetail(nextIdx);
+      }
+    }
+
+    // =========================================================
+    // SISTEM QUEST CHALLENGE, PENSKORAN ANTI-GANDA & ACHIEVEMENT
+    // =========================================================
+    const levelTitles = {
+      1: "Level 1: Penggunaan Ponsel di Sekolah",
+      2: "Level 2: Pekerjaan Rumah bagi Siswa",
+      3: "Level 3: Penggunaan Media Sosial bagi Remaja"
+    };
+
+    function recalculateScoresFromStorage() {
+      let argTotal = 0;
+      let konjTotal = 0;
+      let simpTotal = 0;
+
+      [1, 2, 3].forEach((lvl) => {
+        let lvlScore = 0;
+        const qList = questQuestions[lvl];
+        for (let i = 0; i < qList.length; i++) {
+          const qScore = appState.questionScoresByLevel[lvl][i] === 1 ? 1 : 0;
+          lvlScore += qScore;
+          if (qScore === 1) {
+            if (qList[i].competency === 'argumen') argTotal += 1;
+            else if (qList[i].competency === 'konjungsi') konjTotal += 1;
+            else if (qList[i].competency === 'simpulan') simpTotal += 1;
+          }
+        }
+        appState.scores[lvl] = Math.min(7, lvlScore);
+        // Level dianggap selesai jika seluruh 7 soal pada level tersebut telah dijawab
+        appState.levelCompleted[lvl] = appState.answersByLevel[lvl].every(ans => ans !== null);
+      });
+
+      appState.competencyScores.argumen = argTotal;
+      appState.competencyScores.konjungsi = konjTotal;
+      appState.competencyScores.simpulan = simpTotal;
+    }
+
+    function syncAllScoreDisplays() {
+      recalculateScoresFromStorage();
+      const total = appState.scores[1] + appState.scores[2] + appState.scores[3];
+
+      const hudTotal = document.getElementById('hud-total-score');
+      if (hudTotal) hudTotal.textContent = total;
+
+      const questHudTotal = document.getElementById('quest-hud-total-score');
+      if (questHudTotal) questHudTotal.textContent = total;
+
+      [1, 2, 3].forEach((lvl) => {
+        const badgeEl = document.getElementById(`status-level-${lvl}`);
+        if (badgeEl) {
+          const answeredCount = appState.answersByLevel[lvl].filter(a => a !== null).length;
+          if (appState.levelCompleted[lvl]) {
+            badgeEl.textContent = `Selesai (${appState.scores[lvl]}/7)`;
+            badgeEl.classList.add('completed');
+          } else if (answeredCount > 0) {
+            badgeEl.textContent = `Progres ${answeredCount}/7 (Skor ${appState.scores[lvl]}/7)`;
+            badgeEl.classList.remove('completed');
+          } else {
+            badgeEl.textContent = `Mulai Level ${lvl} (0/7)`;
+            badgeEl.classList.remove('completed');
+          }
+        }
+      });
+    }
+
+    function startLevel(lvl) {
+      if (!questQuestions[lvl] || questQuestions[lvl].length !== 7) return;
+      appState.currentLevel = lvl;
+      // Arahkan ke soal pertama yang belum dijawab, atau ke soal 1 jika sudah selesai/awal
+      const firstUnanswered = appState.answersByLevel[lvl].findIndex(a => a === null);
+      appState.currentQuestionIdx = firstUnanswered >= 0 ? firstUnanswered : 0;
+
+      document.getElementById('quest-level-title').textContent = levelTitles[lvl];
+      persistProgressToLocalStorage();
+      syncAllScoreDisplays();
+      renderQuestion();
+      goToScreen('screen-quest');
+    }
+
+    function renderQuestion() {
+      const lvl = appState.currentLevel;
+      const idx = appState.currentQuestionIdx;
+      const q = questQuestions[lvl][idx];
+
+      recalculateScoresFromStorage();
+      const total = appState.scores[1] + appState.scores[2] + appState.scores[3];
+
+      document.getElementById('quest-q-number').textContent = idx + 1;
+      document.getElementById('quest-q-heading').textContent = q.heading;
+      document.getElementById('quest-q-type').textContent = q.category;
+      document.getElementById('quest-question-text').textContent = q.prompt;
+      document.getElementById('quest-level-score').textContent = appState.scores[lvl];
+      document.getElementById('quest-hud-total-score').textContent = total;
+
+      const prevBtn = document.getElementById('quest-prev-btn');
+      prevBtn.style.visibility = idx === 0 ? 'hidden' : 'visible';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optContainer = document.getElementById('quest-options-container');
+      optContainer.innerHTML = letters.map((letter) => `
+        <button class="option-btn" data-option="${letter}" onclick="selectAnswer('${letter}')">
+          <span class="option-letter">${letter}</span>
+          <span>${q.options[letter]}</span>
+        </button>
+      `).join('');
+
+      const savedAnswer = appState.answersByLevel[lvl][idx];
+      const nextBtn = document.getElementById('quest-next-btn');
+      const nextIconUrl = resolvedCanvaUrls['icon-next.png'] || 'assets/icon-next.png';
+
+      if (savedAnswer !== null) {
+        // Pertahankan pilihan tersimpan tanpa menampilkan benar/salah, kunci, maupun umpan balik
+        applyNeutralSelectedState(savedAnswer);
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.innerHTML = getQuestNextButtonLabel(lvl, idx, nextIconUrl);
+      } else {
+        nextBtn.style.display = 'none';
+      }
+    }
+
+    function getQuestNextButtonLabel(lvl, idx, nextIconUrl) {
+      if (idx < questQuestions[lvl].length - 1) {
+        return `Soal Berikutnya <img data-canva-asset="icon-next.png" src="${nextIconUrl}" alt="Next" style="width:24px;height:24px;" />`;
+      }
+      if (lvl < 3) {
+        return `Lanjut ke Level ${lvl + 1} <img data-canva-asset="icon-next.png" src="${nextIconUrl}" alt="Next" style="width:24px;height:24px;" />`;
+      }
+      return `Selesai & Lihat Evaluasi <img data-canva-asset="icon-next.png" src="${nextIconUrl}" alt="Next" style="width:24px;height:24px;" />`;
+    }
+
+    function selectAnswer(selectedLetter) {
+      const lvl = appState.currentLevel;
+      const idx = appState.currentQuestionIdx;
+      const q = questQuestions[lvl][idx];
+
+      // Simpan atau perbarui pilihan siswa tanpa membocorkan benar/salah dan tanpa menghitung skor ganda
+      const isCorrect = selectedLetter === q.correct;
+      appState.answersByLevel[lvl][idx] = selectedLetter;
+      appState.questionScoresByLevel[lvl][idx] = isCorrect ? 1 : 0;
+
+      recalculateScoresFromStorage();
+      persistProgressToLocalStorage();
+      syncAllScoreDisplays();
+      document.getElementById('quest-level-score').textContent = appState.scores[lvl];
+      document.getElementById('quest-hud-total-score').textContent = appState.scores[1] + appState.scores[2] + appState.scores[3];
+
+      applyNeutralSelectedState(selectedLetter);
+
+      const nextBtn = document.getElementById('quest-next-btn');
+      const nextIconUrl = resolvedCanvaUrls['icon-next.png'] || 'assets/icon-next.png';
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.innerHTML = getQuestNextButtonLabel(lvl, idx, nextIconUrl);
+    }
+
+    function applyNeutralSelectedState(selectedLetter) {
+      const buttons = document.querySelectorAll('#quest-options-container .option-btn');
+      buttons.forEach((btn) => {
+        btn.classList.remove('correct', 'wrong', 'selected-neutral');
+        if (btn.getAttribute('data-option') === selectedLetter) {
+          btn.classList.add('selected-neutral');
+        }
+      });
+    }
+
+    function prevQuestion() {
+      if (appState.currentQuestionIdx > 0) {
+        appState.currentQuestionIdx -= 1;
+        persistProgressToLocalStorage();
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      const lvl = appState.currentLevel;
+      if (appState.currentQuestionIdx < questQuestions[lvl].length - 1) {
+        appState.currentQuestionIdx += 1;
+        persistProgressToLocalStorage();
+        renderQuestion();
+        return;
+      }
+
+      // Soal ke-7 pada level saat ini selesai -> tandai level selesai agar soal yang dilewati tetap bernilai 0
+      appState.levelCompleted[lvl] = true;
+      recalculateScoresFromStorage();
+      if (lvl === 3 && appState.levelCompleted[1] && appState.levelCompleted[2] && appState.levelCompleted[3] && !appState.submissionId) {
+        appState.submissionId = generateSubmissionId();
+      }
+      persistProgressToLocalStorage();
+      syncAllScoreDisplays();
+
+      if (lvl < 3) {
+        startLevel(lvl + 1);
+      } else {
+        // Seluruh 3 level telah selesai -> buka Evaluation
+        goToScreen('screen-evaluation');
+      }
+    }
+
+    function formatFinalGradeDisplay(total) {
+      const finalGrade = Number(((total / 21) * 100).toFixed(2));
+      return Number.isInteger(finalGrade) ? String(finalGrade) : finalGrade.toFixed(2).replace('.', ',');
+    }
+
+    function computeAnswerCounts() {
+      let benar = 0;
+      let salah = 0;
+      let kosong = 0;
+
+      [1, 2, 3].forEach((lvl) => {
+        const qList = questQuestions[lvl];
+        for (let i = 0; i < qList.length; i++) {
+          const ans = appState.answersByLevel[lvl][i];
+          if (ans === null || ans === undefined) {
+            kosong += 1;
+          } else if (ans === qList[i].correct) {
+            benar += 1;
+          } else {
+            salah += 1;
+          }
+        }
+      });
+
+      return { benar, salah, kosong };
+    }
+
+    // Pembaruan UI Evaluasi & Achievement
+    function updateEvaluationUI() {
+      recalculateScoresFromStorage();
+      const s1 = appState.scores[1];
+      const s2 = appState.scores[2];
+      const s3 = appState.scores[3];
+      const total = s1 + s2 + s3;
+      const formattedGrade = formatFinalGradeDisplay(total);
+      const counts = computeAnswerCounts();
+      const allDone = appState.levelCompleted[1] && appState.levelCompleted[2] && appState.levelCompleted[3];
+
+      document.getElementById('eval-score-1').textContent = s1;
+      document.getElementById('eval-score-2').textContent = s2;
+      document.getElementById('eval-score-3').textContent = s3;
+      document.getElementById('eval-total-score').textContent = total;
+      document.getElementById('eval-final-grade').textContent = formattedGrade;
+      document.getElementById('eval-count-benar').textContent = counts.benar;
+      document.getElementById('eval-count-salah').textContent = counts.salah;
+      document.getElementById('eval-count-kosong').textContent = counts.kosong;
+      document.getElementById('hud-total-score').textContent = total;
+
+      updateSheetsStatusUI();
+
+      const discussionContainer = document.getElementById('eval-discussion-container');
+
+      if (!allDone) {
+        if (discussionContainer) {
+          discussionContainer.innerHTML = `
+            <div class="lc-subcard" style="text-align:center;">
+              <strong>Pembahasan Soal Terkunci Sementara</strong><br/>
+              <span style="font-size:0.88rem; color:var(--text-muted);">
+                Pembahasan setiap soal pada Level 1, Level 2, dan Level 3 akan ditampilkan setelah ketiga level selesai dikerjakan.
+              </span>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      if (discussionContainer) {
+        discussionContainer.innerHTML = [1, 2, 3].map((lvl) => {
+          const cardsHtml = questQuestions[lvl].map((q, idx) => {
+            const studentAns = appState.answersByLevel[lvl][idx];
+            const isUnanswered = studentAns === null || studentAns === undefined;
+            const isCorrect = !isUnanswered && studentAns === q.correct;
+
+            let statusClass = 'status-salah';
+            let pillClass = 'salah';
+            let statusLabel = 'Salah (0 Poin)';
+            let chosenText = `${studentAns}. ${q.options[studentAns] || ''}`;
+            let feedbackText = q.feedbackWrong;
+
+            if (isUnanswered) {
+              statusClass = 'status-kosong';
+              pillClass = 'kosong';
+              statusLabel = 'Tidak Dijawab (0 Poin)';
+              chosenText = 'Tidak Dijawab';
+              feedbackText = q.feedbackWrong;
+            } else if (isCorrect) {
+              statusClass = 'status-benar';
+              pillClass = 'benar';
+              statusLabel = 'Benar (1 Poin)';
+              feedbackText = q.feedbackCorrect;
+            }
+
+            const keyText = `${q.correct}. ${q.options[q.correct]}`;
+
+            return `
+              <div class="eval-q-card ${statusClass}">
+                <div class="eval-q-top">
+                  <strong style="color:var(--blue); font-size:0.95rem;">Soal ${idx + 1} — ${q.category}</strong>
+                  <span class="eval-status-tag ${pillClass}">${statusLabel}</span>
+                </div>
+                <div class="eval-q-prompt">${q.prompt}</div>
+                <div class="eval-answer-meta">
+                  <div><strong>Jawaban Kamu:</strong> ${chosenText}</div>
+                  <div><strong>Kunci Jawaban:</strong> ${keyText}</div>
+                </div>
+                <div class="eval-feedback-box">
+                  <strong>Pembahasan:</strong> ${feedbackText}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="eval-level-group">
+              <div class="eval-level-heading">${levelTitles[lvl]} (Skor: ${appState.scores[lvl]}/7)</div>
+              ${cardsHtml}
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function updateAchievementUI() {
+      recalculateScoresFromStorage();
+      const total = appState.scores[1] + appState.scores[2] + appState.scores[3];
+      const formattedGrade = formatFinalGradeDisplay(total);
+      const allDone = appState.levelCompleted[1] && appState.levelCompleted[2] && appState.levelCompleted[3];
+      const arg = appState.competencyScores.argumen;
+      const konj = appState.competencyScores.konjungsi;
+      const simp = appState.competencyScores.simpulan;
+
+      const achTotalEl = document.getElementById('ach-total-score');
+      const achGradeEl = document.getElementById('ach-final-grade');
+      if (achTotalEl) achTotalEl.textContent = total;
+      if (achGradeEl) achGradeEl.textContent = formattedGrade;
+
+      document.getElementById('stat-argumen').textContent = arg;
+      document.getElementById('stat-konjungsi').textContent = konj;
+      document.getElementById('stat-simpulan').textContent = simp;
+
+      const subtitle = document.getElementById('achievement-subtitle');
+      subtitle.textContent = allDone
+        ? "Evaluasi badge selesai dihitung berdasarkan keseluruhan 21 soal pada Level 1, 2, dan 3:"
+        : "Catatan: Lencana baru dievaluasi setelah seluruh 21 soal pada Level 1, 2, dan 3 selesai dikerjakan.";
+
+      // Badge hanya dihitung & dibuka setelah seluruh ketiga level selesai
+      toggleBadgeState('card-badge-issue', 'pill-badge-issue', allDone && arg >= 9);
+      toggleBadgeState('card-badge-conjunction', 'pill-badge-conjunction', allDone && konj >= 5);
+      toggleBadgeState('card-badge-conclusion', 'pill-badge-conclusion', allDone && simp >= 2);
+    }
+
+    function toggleBadgeState(cardId, pillId, unlocked) {
+      const card = document.getElementById(cardId);
+      const pill = document.getElementById(pillId);
+      if (unlocked) {
+        card.classList.remove('locked');
+        pill.classList.remove('locked');
+        pill.classList.add('unlocked');
+        pill.textContent = '✓ Berhasil Diraih!';
+      } else {
+        card.classList.add('locked');
+        pill.classList.remove('unlocked');
+        pill.classList.add('locked');
+        pill.textContent = 'Belum Terbuka';
+      }
+    }
+  </script>
+</body>
+</html>
